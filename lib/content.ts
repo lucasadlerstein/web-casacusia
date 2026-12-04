@@ -538,6 +538,7 @@ const AlaParSchema = z.object({
     hrefContacto: z.string(),
     hrefEncuentros: z.string(),
     hrefFormPar: z.string().url(),
+    hrefFormAcompanado: z.string().url(),
     fotos: z.array(z.object({ src: z.string(), alt: z.string() })).min(1)
   }),
   sostener: z.object({
@@ -545,19 +546,16 @@ const AlaParSchema = z.object({
     texto: z.string(),
     opciones: z.array(z.object({ titulo: z.string(), texto: z.string(), cta: CtaSchema, href: z.string() })).min(1)
   }),
+  /** Modal de "Quiero acompañamiento": cuenta cuándo empieza y lleva al formulario. */
   modal: z.object({
     titulo: z.string(),
-    texto: z.string(),
-    labelNombre: z.string(),
-    labelEmail: z.string(),
-    placeholderEmail: z.string(),
-    labelParaQuien: z.string(),
-    opciones: z.array(z.object({ value: z.enum(["vos", "familiar"]), label: z.string() })).min(1),
-    cta: CtaSchema,
-    enviando: z.string(),
-    privacidad: z.string(),
-    gracias: z.object({ titulo: z.string(), texto: z.string() }),
-    errores: z.object({ email: z.string(), rate: z.string(), generico: z.string() }),
+    parrafos: z.array(z.string()).min(1),
+    ctaFormulario: CtaSchema,
+    hrefFormulario: z.string().url(),
+    ctaGrupos: CtaSchema,
+    hrefGrupos: z.string(),
+    ctaEncuentros: CtaSchema,
+    hrefEncuentros: z.string(),
     cerrar: z.string()
   }),
   /** Página a la que llega quien deja su email en la lista de espera. */

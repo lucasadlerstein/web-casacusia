@@ -156,8 +156,8 @@
     "titulo": "Sumate a A la Par",
     "acompanado": {
       "titulo": "Si querés acompañamiento",
-      "texto": "Estamos formando a los primeros Pares. Si nos escribís hoy, te anotamos, te avisamos en cuanto haya una Dupla para vos y, mientras tanto, te esperamos en los encuentros presenciales y virtuales de Casacusia. Ahí ya hay gente que pasó por lo mismo.",
-      "ctaContacto": "Dejanos tu email",
+      "texto": "Estamos formando a los primeros Pares y el acompañamiento 1 a 1 empieza en marzo de 2027. Completá el formulario así te conocemos y, mientras tanto, sumate a los grupos, a los encuentros presenciales y virtuales y a las actividades de Casacusia. Ahí ya hay gente que pasó por lo mismo.",
+      "ctaContacto": "Completar el formulario",
       "ctaEncuentros": "Ver próximos encuentros"
     },
     "par": {
@@ -177,7 +177,8 @@
         "alt": "El grupo de voluntarios y voluntarias de Casacusia posa junto en un patio"
       }
     ],
-    "hrefFormPar": "https://forms.gle/mgxPXWm4yXoSSRLu7"
+    "hrefFormPar": "https://forms.gle/mgxPXWm4yXoSSRLu7",
+    "hrefFormAcompanado": "https://forms.gle/eoXuLhUyAuRYJMg99"
   },
   "sostener": {
     "titulo": "Lo que sostiene el programa es la estructura.",
@@ -212,34 +213,17 @@
     "hrefInstagram": "https://www.instagram.com/casacusia.ong/"
   },
   "modal": {
-    "titulo": "Estamos formando a los primeros Pares.",
-    "texto": "Dejá tu email así te contamos cuando podamos acompañarte.",
-    "labelNombre": "Tu nombre (opcional)",
-    "labelEmail": "Tu email",
-    "placeholderEmail": "nombre@ejemplo.com",
-    "labelParaQuien": "¿El acompañamiento es para…?",
-    "opciones": [
-      {
-        "value": "vos",
-        "label": "Para mí"
-      },
-      {
-        "value": "familiar",
-        "label": "Para alguien de mi familia"
-      }
+    "titulo": "El acompañamiento 1 a 1 empieza en marzo de 2027.",
+    "parrafos": [
+      "Hoy estamos formando a las personas que van a acompañar. Completá el formulario así te conocemos y, cuando arranque, pensamos la Dupla para vos.",
+      "Mientras tanto no tenés que esperar: sumate a los grupos de WhatsApp, a los encuentros presenciales y virtuales y a las actividades de Casacusia. Ahí ya hay gente que pasó por lo mismo."
     ],
-    "cta": "Avisame cuando esté listo",
-    "enviando": "Enviando…",
-    "privacidad": "Solo usamos tu email para avisarte de A la Par.",
-    "gracias": {
-      "titulo": "Listo, te avisamos.",
-      "texto": "En cuanto haya una Dupla para vos, te escribimos."
-    },
-    "errores": {
-      "email": "Revisá el email: parece que no está bien escrito.",
-      "rate": "Demasiados intentos seguidos. Probá de nuevo en un minuto.",
-      "generico": "No pudimos guardar tu email. Probá de nuevo o escribinos a somos@casacusia.org."
-    },
+    "ctaFormulario": "Completar el formulario",
+    "hrefFormulario": "https://forms.gle/eoXuLhUyAuRYJMg99",
+    "ctaGrupos": "Sumarme a los grupos",
+    "hrefGrupos": "/programas/comunidad-whatsapp",
+    "ctaEncuentros": "Ver próximos encuentros",
+    "hrefEncuentros": "/calendario",
     "cerrar": "Cerrar"
   },
   "bienvenida": {
