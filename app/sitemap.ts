@@ -6,7 +6,13 @@ import { getPodcastFeed } from "@/lib/podcast";
 
 const BASE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://casacusia.org";
 
-const staticRoutes: { path: string; priority: number; changefreq: MetadataRoute.Sitemap[number]["changeFrequency"] }[] = [
+const staticRoutes: {
+  path: string;
+  priority: number;
+  changefreq: MetadataRoute.Sitemap[number]["changeFrequency"];
+  /** Página solo en español: sin alternativa /en en el sitemap. */
+  soloEs?: boolean;
+}[] = [
   { path: "/", priority: 1.0, changefreq: "weekly" },
   { path: "/nosotros", priority: 0.9, changefreq: "monthly" },
   { path: "/nosotros/equipo", priority: 0.8, changefreq: "monthly" },
@@ -29,7 +35,7 @@ const staticRoutes: { path: string; priority: number; changefreq: MetadataRoute.
   { path: "/sumate/proyectos-juntos", priority: 0.7, changefreq: "monthly" },
   { path: "/comunidad", priority: 0.9, changefreq: "monthly" },
   { path: "/alapar", priority: 0.9, changefreq: "monthly" },
-  { path: "/experiencia-inmersiva", priority: 0.9, changefreq: "monthly" },
+  { path: "/experiencia-inmersiva", priority: 0.9, changefreq: "monthly", soloEs: true },
   { path: "/experiencia-inmersiva/empresas", priority: 0.8, changefreq: "monthly" }
 ];
 
@@ -49,9 +55,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: now,
       changeFrequency: route.changefreq,
       priority: route.priority,
-      alternates: {
-        languages: Object.fromEntries(locales.map((l) => [l, urlFor(route.path, l)]))
-      }
+      // La landing de la experiencia es estática y solo en español.
+      ...(route.soloEs
+        ? {}
+        : { alternates: { languages: Object.fromEntries(locales.map((l) => [l, urlFor(route.path, l)])) } })
     });
   }
 

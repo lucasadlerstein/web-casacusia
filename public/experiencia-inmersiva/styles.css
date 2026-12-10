@@ -1,0 +1,953 @@
+/* =========================================================
+   Casacusia · Experiencia inmersiva
+   Todo lo que no es el recorrido replica la web original.
+   El recorrido (01–07) es la versión B: un color de fondo por paso.
+   ========================================================= */
+
+/* Tipografía principal: Apfel Grotezk Fett (Collletttivo, licencia OFL: libre).
+   Tiene un solo peso (Fett = 700): se usa para todos los pesos de título
+   (600–900) para que el navegador no la engorde artificialmente. */
+@font-face {
+  font-family: "Apfel Grotezk";
+  src: url("fonts/ApfelGrotezk-Fett.otf") format("opentype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --noche: #05080A;
+  --panel: #10171C;
+  --crema: #FFF9F2;
+  --petroleo: #143642;
+  --petroleo-2: #2E5060;
+  --verde-texto: #1F8A55;
+
+  --amarillo: #F5B800;
+  --amarillo-2: #FFC001;
+  --verde: #1DB97B;
+  --verde-2: #61CEA2;
+  --violeta: #B462CC;
+  --violeta-2: #CB91DB;
+  --rosa: #F44475;
+  --rosa-2: #F77D9A;
+
+  --titulo: "Apfel Grotezk", "Montserrat", system-ui, sans-serif;
+  --texto: "Inter", system-ui, sans-serif;
+  --mano: "Fuzzy Bubbles", cursive;
+  --esquina: 8px;   /* un solo radio para botones, campos, tarjetas, fotos y post-its (los círculos siguen redondos) */
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --ancho: 1168px;
+  --pad: clamp(20px, 5vw, 40px);
+  --nav-alto: 64px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--nav-alto); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  font-family: var(--texto);
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--crema);
+  background: var(--noche);
+  -webkit-font-smoothing: antialiased;
+}
+/* Granulado general: una capa fija con ruido (SVG feTurbulence) encima de toda la web.
+   No captura clics. Ruido gris con contraste alto a opacidad baja (sin mix-blend-mode,
+   que en celulares obliga a recomponer toda la pantalla en cada cuadro). */
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: 9000; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='.33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 0 1'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='3' intercept='-1'/%3E%3CfeFuncG type='linear' slope='3' intercept='-1'/%3E%3CfeFuncB type='linear' slope='3' intercept='-1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  opacity: .07;
+}
+h1, h2, h3 { font-family: var(--titulo); font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; margin: 0; }
+p { margin: 0; }
+a { color: inherit; }
+button { font: inherit; cursor: pointer; color: inherit; }
+
+.contenedor { width: min(100%, var(--ancho)); margin-inline: auto; padding-inline: var(--pad); }
+.kicker { font-family: var(--mono); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; opacity: .7; }
+
+/* ---------- Botones (como el original) ---------- */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 22px; border-radius: var(--esquina);
+  border: 1px solid rgba(255, 249, 242, .3);
+  background: transparent;
+  font-family: var(--titulo); font-weight: 700; font-size: 15px;
+  text-decoration: none; white-space: nowrap;
+  transition: background .2s, border-color .2s, transform .2s;
+}
+.btn:hover { border-color: currentColor; }
+.btn--lleno { background: var(--crema); color: var(--noche); border-color: var(--crema); }
+.btn--lleno:hover { background: #fff; }
+.btn[disabled] { opacity: .55; cursor: not-allowed; }
+
+/* ---------- Nav ---------- */
+.nav {
+  position: fixed; inset: 0 0 auto 0; z-index: 50;
+  height: var(--nav-alto);
+  display: flex; align-items: center;
+  color: var(--crema);
+  background: rgba(5, 8, 10, .8);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 249, 242, .1);
+}
+.nav .contenedor { display: flex; align-items: center; gap: 24px; }
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.logo .iso { height: 28px; width: auto; }
+.logo .letras-logo { height: 14px; width: auto; }
+.nav__links { display: flex; gap: 28px; list-style: none; padding: 0; margin: 0 auto; font-family: var(--titulo); font-weight: 600; font-size: 14px; }
+.nav__links a { text-decoration: none; opacity: .75; }
+.nav__links a:hover { opacity: 1; }
+.nav .btn { padding: 9px 16px; font-size: 14px; }
+@media (max-width: 960px) { .nav__links { display: none; } .nav .btn { margin-left: auto; } }
+@media (max-width: 480px) { .nav .btn { padding: 8px 12px; font-size: 13px; } .logo .letras-logo { display: none; } }
+
+/* ---------- Secciones ---------- */
+.seccion { padding-block: clamp(80px, 10vw, 112px); position: relative; }
+.fondo-noche { background: var(--noche); color: var(--crema); }
+.fondo-panel { background: var(--panel); color: var(--crema); }
+.fondo-crema { background: var(--crema); color: var(--petroleo); }
+.titulo-seccion { font-size: clamp(36px, 4.6vw, 52px); max-width: 20ch; }
+.bajada { font-size: clamp(17px, 1.5vw, 20px); max-width: 50ch; opacity: .8; margin-top: 14px; }
+.cabecera { margin-bottom: 48px; }
+.resaltado { background: var(--amarillo-2); color: var(--petroleo); padding: 0 .14em; border-radius: 6px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+
+/* ---------- Hero (solo texto) ---------- */
+.hero { position: relative; min-height: 100svh; display: flex; align-items: center; overflow: hidden; padding-top: var(--nav-alto); }
+.hero__titulo { font-size: clamp(48px, 7vw, 92px); max-width: 10ch; margin-top: 20px; }
+.hero__bajada { font-family: var(--titulo); font-weight: 700; font-size: clamp(20px, 2vw, 28px); max-width: 26ch; margin-top: 22px; line-height: 1.2; }
+.hero__acciones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+
+/* ---------- Muestra (original) ---------- */
+
+/* ---------- Voces: pared de post-its (original) ---------- */
+.voces { transition: background .8s, color .8s; }
+/* Traspasos claro ↔ oscuro (main.js): dos capas fijas detrás de todo el
+   contenido, una con el color de la sección de arriba (.traspaso-base) y
+   otra con el de la de abajo, que sube su opacidad con el scroll. Solo
+   cambian opacidades: no repinta la página y el scroll sigue fluido.
+   Mientras dura, las dos secciones dejan su fondo transparente y su texto
+   cambia de color una sola vez, a mitad de camino. */
+.traspaso-capa {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: var(--crema); opacity: 0;
+  will-change: opacity;
+}
+.traspaso-base { z-index: -2; }
+.traspaso-transparente { background: transparent !important; transition: color .4s ease; }
+.tinta-crema  { color: var(--crema); }
+.tinta-oscura { color: var(--petroleo); }
+.voces.apagada { background: #000; color: var(--crema); }
+.voces__barra { display: flex; justify-content: flex-end; margin-bottom: 24px; }
+.btn-luz { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: var(--esquina); border: 1px solid currentColor; background: transparent; font-family: var(--titulo); font-weight: 700; font-size: 14px; opacity: .85; }
+.btn-luz svg { width: 18px; height: 18px; }
+.postits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 32px; }
+@media (max-width: 900px) { .postits { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .postits { grid-template-columns: 1fr; } }
+.postit {
+  position: relative; margin: 0;
+  padding: 34px 24px 26px;
+  min-height: 190px;
+  background: var(--c); color: var(--petroleo);
+  box-shadow: 0 14px 24px -12px rgba(20, 54, 66, .35);
+  transform: rotate(var(--r, 0deg));
+}
+.postit::before { /* cinta */
+  content: ""; position: absolute; top: -10px; left: 50%;
+  width: 96px; height: 22px; transform: translateX(-50%) rotate(var(--rc, -2deg));
+  background: rgba(255, 255, 255, .5);
+}
+.postit p { font-family: var(--mano); font-size: 20px; line-height: 1.35; }
+.postit footer { margin-top: 18px; font-family: var(--mono); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; opacity: .75; }
+.postit--vacio { background: transparent; border: 2px dashed rgba(20, 54, 66, .18); box-shadow: none; min-height: 0; }
+.postit--vacio::before { display: none; }
+.postit--vacio h3 { font-family: var(--mano); font-weight: 700; font-size: 26px; letter-spacing: 0; }
+.postit--vacio p { font-size: 19px; margin-top: 4px; }
+.postit--vacio a { display: inline-block; margin-top: 18px; font-family: var(--titulo); font-weight: 800; font-size: 15px; text-decoration: none; border-bottom: 3px solid var(--amarillo); }
+.voces.apagada .postit--vacio { border-color: rgba(255, 249, 242, .2); color: var(--crema); }
+
+/* ---------- Formato: post-its con chinche (original) ---------- */
+.formato__fila { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: 64px; align-items: start; }
+@media (max-width: 960px) { .formato__fila { grid-template-columns: repeat(2, 1fr); row-gap: 72px; } }
+@media (max-width: 600px) { .formato__fila { grid-template-columns: 1fr; } }
+
+.paso {
+  position: relative;
+  padding: 44px 30px 34px;
+  background: var(--c); color: var(--petroleo);
+  border-radius: var(--esquina);
+  box-shadow: 0 20px 30px -16px rgba(0, 0, 0, .55);
+  transform: translateY(var(--y, 0)) rotate(var(--r, 0deg));
+}
+.paso::before { /* cinta */
+  content: ""; position: absolute; top: -12px; left: 50%;
+  width: 34%; height: 26px; transform: translateX(-50%) rotate(-1.5deg);
+  background: rgba(255, 255, 255, .45);
+}
+.paso__chinche {
+  position: absolute; top: -40px; left: 50%; transform: translateX(-50%);
+  width: 46px; height: 46px; border-radius: 50%;
+  background: var(--amarillo-2); color: var(--noche);
+  display: grid; place-items: center;
+  font-family: var(--titulo); font-weight: 800; font-size: 15px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, .3);
+  z-index: 1;
+}
+.paso .kicker { opacity: .8; }
+.paso h3 { font-family: var(--mano); font-weight: 700; font-size: 34px; letter-spacing: 0; margin: 14px 0 12px; }
+.paso p { font-family: var(--mano); font-size: 19px; line-height: 1.4; }
+.nota { margin-top: 56px; max-width: 62ch; opacity: .75; }
+
+.fechas { margin-top: 18px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+@media (max-width: 700px) { .fechas { grid-template-columns: 1fr; } }
+.fecha { border-top: 1px solid rgba(20, 54, 66, .15); padding-top: 16px; }
+.fecha strong { display: block; font-family: var(--titulo); font-weight: 800; font-size: 32px; letter-spacing: -0.02em; }
+.fecha span { opacity: .8; }
+.beneficio { margin-top: 56px; max-width: 54ch; font-size: 19px; opacity: .85; }
+
+/* ---------- Sala (original) ---------- */
+/* La sala + Preguntas frecuentes: una sola sección que entra en una pantalla
+   (en compu). Arriba título + cifras; abajo tres columnas. */
+#sala { padding-block: clamp(64px, 7vw, 88px); }
+.sala__arriba { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 32px clamp(32px, 5vw, 72px); align-items: end; margin-bottom: 48px; }
+.sala__arriba .cabecera { margin-bottom: 0; }
+.cifras { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px clamp(24px, 3vw, 40px); }
+.cifra { position: relative; padding-top: 16px; border-top: 1.5px solid rgba(255, 249, 242, .35); }
+.cifra svg { width: 22px; height: 22px; color: var(--verde-2); }
+.cifra__numero { font-family: var(--titulo); font-size: clamp(36px, 3.8vw, 56px); line-height: 1; letter-spacing: -0.02em; margin: 10px 0 8px; }
+.cifra__texto { font-size: 15px; line-height: 1.45; opacity: .8; margin: 0; }
+.sala__cuerpo { display: grid; grid-template-columns: 1.15fr 1fr 1.15fr; gap: clamp(28px, 3.5vw, 56px); align-items: start; }
+.sala__subtitulo { font-family: var(--mono); font-weight: 400; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; opacity: .7; margin: 0 0 16px; }
+.sala__lateral { display: grid; gap: 24px; }
+.sala__col { position: relative; padding-top: 16px; border-top: 1.5px solid rgba(255, 249, 242, .35); }
+.llevamos p { font-size: 16px; line-height: 1.5; opacity: .85; margin: 0; }
+.sala__preguntas { scroll-margin-top: calc(var(--nav-alto) + 24px); }
+#sala .faq summary { font-size: 17px; padding: 16px 40px 16px 0; }
+#sala .faq details p { padding: 0 0 16px; font-size: 15px; }
+#sala .faq details:first-child { border-top: 0; }
+.requisitos li { font-size: 16px; line-height: 1.45; }
+@media (max-width: 1000px) {
+  .sala__arriba, .sala__cuerpo { grid-template-columns: 1fr; }
+  .sala__cuerpo { gap: 40px; }
+}
+@media (max-width: 560px) {
+  .sala__arriba { margin-bottom: 40px; }
+  .cifra__numero { font-size: 32px; }
+  .cifra__texto { font-size: 14px; }
+}
+.requisitos { list-style: none; padding: 0; margin: 0; }
+.requisitos li { display: flex; gap: 14px; padding: 12px 0; border-bottom: 1px solid rgba(255, 249, 242, .1); }
+.requisitos li:first-child { padding-top: 0; }
+.requisitos li:last-child { border-bottom: 0; }
+.requisitos svg { flex: none; width: 22px; height: 22px; color: var(--verde-2); }
+.requisitos strong { font-weight: 700; }
+.requisitos span { opacity: .8; }
+.aviso { padding: 24px; border-radius: var(--esquina); border: 1px solid rgba(255, 249, 242, .5); background: var(--panel); }   /* sobre la sala negra, el recuadro se separa con el gris del panel */
+.aviso h3 { color: var(--amarillo-2); font-size: 19px; letter-spacing: -0.01em; }
+.aviso p { margin: 10px 0 18px; opacity: .85; font-size: 15px; line-height: 1.5; }
+
+/* ---------- Foto enmarcada (Quiénes somos) ---------- */
+.foto { margin: 0; border: 10px solid var(--noche); border-radius: var(--esquina); overflow: hidden; transform: rotate(-3deg); box-shadow: 0 30px 40px -20px rgba(20, 54, 66, .5); max-width: 380px; }
+.foto img { display: block; width: 100%; height: auto; }
+
+/* ---------- Súmate: tres fichas ----------
+   Tres piezas verticales iguales, cada una de un color de la paleta. La
+   ficha no gira: al pasar el mouse (o con foco, o tocándola en el celular,
+   .dada-vuelta) los textos del frente se van, fluidos y escalonados, y
+   aparecen los campos de esa opción. Mientras se completa un campo queda
+   abierta (:focus-within). */
+/* Al corte: ocupan todo el ancho de la pantalla (fuera del .contenedor) y
+   casi todo el alto; entre ficha y ficha queda una separación chica */
+.fichas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 48px; }
+@media (max-width: 900px) { .fichas { grid-template-columns: 1fr; } }
+.ficha { position: relative; height: max(600px, calc(100svh - var(--nav-alto) - 6px)); border-radius: var(--esquina); outline: none; }
+@media (max-width: 900px) { .ficha { height: 620px; } }   /* una abajo de otra: sin ocupar cada una toda la pantalla */
+/* En el diálogo las fichas son más angostas que la pantalla: el alto se adapta a la
+   ventana y la letra se mide por el ancho de la ficha (cqi), no de la pantalla. */
+.dialogo .fichas { margin-top: 28px; }
+.dialogo .ficha { height: clamp(490px, calc(100svh - 280px), 540px); container-type: inline-size; }
+.dialogo .ficha__cara { padding: 24px 28px; }
+.dialogo .ficha__titulo { font-size: clamp(28px, 12cqi, 42px); }
+.dialogo .ficha__texto { font-size: 16px; margin-top: 12px; }
+.dialogo .ficha__titulo--chico { font-size: 22px; }
+.dialogo .ficha__dorso { gap: 8px; }
+.dialogo .ficha .campo { gap: 4px; }
+.dialogo .ficha .campo input, .dialogo .ficha .campo select { padding: 8px 12px; }
+.dialogo .ficha .btn { margin-top: 6px; }
+@media (max-width: 900px) { .dialogo .ficha { height: 520px; } }
+.ficha:focus-visible { outline: 2px solid var(--crema); outline-offset: -6px; }
+.ficha__giro {
+  position: absolute; inset: 0; overflow: hidden;
+  border-radius: var(--esquina); color: var(--noche);
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .6);
+  background: var(--c);
+}
+.ficha__cara {
+  position: absolute; inset: 0; margin: 0;
+  padding: clamp(24px, 3vw, 48px); display: flex; flex-direction: column;
+}
+.ficha__frente { cursor: pointer; }
+.ficha__dorso { gap: 12px; overflow-y: auto; overflow-x: hidden; justify-content: center; }
+
+/* Animación: cada texto entra/sale con un pequeño escalón (--i) */
+.ficha__cara > * {
+  transition: opacity .45s ease, transform .7s cubic-bezier(.2, .75, .2, 1), filter .45s ease;
+  transition-delay: calc(.18s + var(--i, 0) * .05s);
+}
+.ficha__cara > :nth-child(1) { --i: 0; } .ficha__cara > :nth-child(2) { --i: 1; }
+.ficha__cara > :nth-child(3) { --i: 2; } .ficha__cara > :nth-child(4) { --i: 3; }
+.ficha__cara > :nth-child(5) { --i: 4; } .ficha__cara > :nth-child(6) { --i: 5; }
+.ficha__cara > :nth-child(7) { --i: 6; } .ficha__cara > :nth-child(8) { --i: 7; }
+.ficha__cara > :nth-child(9) { --i: 8; }
+/* Cerrada: el formulario espera abajo, invisible */
+.ficha__dorso { visibility: hidden; transition: visibility 0s .6s; }
+.ficha__dorso > * { opacity: 0; transform: translateY(18px); filter: blur(4px); transition-delay: 0s; }
+/* Abierta: el frente se va hacia arriba y el formulario sube a su lugar */
+.ficha:is(:hover, :focus-within, .dada-vuelta) .ficha__frente { pointer-events: none; }
+.ficha:is(:hover, :focus-within, .dada-vuelta) .ficha__frente > * { opacity: 0; transform: translateY(-18px); filter: blur(4px); transition-delay: calc(var(--i, 0) * .03s); }
+.ficha:is(:hover, :focus-within, .dada-vuelta) .ficha__dorso { visibility: visible; transition-delay: 0s; }
+.ficha:is(:hover, :focus-within, .dada-vuelta) .ficha__dorso > * { opacity: 1; transform: none; filter: none; transition-delay: calc(.2s + var(--i, 0) * .05s); }
+@media (prefers-reduced-motion: reduce) { .ficha__cara > * { transform: none !important; filter: none !important; } }
+.ficha__dorso > * { width: 100%; max-width: 420px; }
+.ficha__dorso > .btn { width: auto; }
+.ficha__numero { font-family: var(--mono); font-size: 13px; letter-spacing: .2em; opacity: .7; }
+.ficha__titulo { font-family: var(--titulo); font-size: clamp(32px, 3.6vw, 60px); line-height: 1.02; margin: auto 0 0; max-width: 12ch; }
+.ficha__texto { font-size: clamp(17px, 1.3vw, 20px); line-height: 1.45; margin: 16px 0 0; opacity: .85; max-width: 28ch; }
+.ficha__pista { margin-top: 28px; font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; opacity: .6; }
+.ficha__titulo--chico { font-size: clamp(22px, 1.8vw, 28px); margin: 0 0 4px; max-width: none; }
+.ficha .campo { gap: 6px; font-size: 14px; min-width: 0; }
+.ficha .campo input, .ficha .campo select { width: 100%; min-width: 0; box-sizing: border-box; text-overflow: ellipsis; }
+.ficha .campo input, .ficha .campo select {
+  color: var(--noche); background: rgba(255, 255, 255, .35);
+  border-color: rgba(5, 8, 10, .45); padding: 10px 14px; font-size: 15px;
+}
+.ficha .campo input:focus, .ficha .campo select:focus { border-color: var(--noche); background: rgba(255, 255, 255, .55); }
+.ficha .btn { margin-top: 10px; justify-self: start; align-self: flex-start; font-size: 15px; padding: 12px 22px; background: var(--noche); color: var(--c); border-color: var(--noche); }
+.ficha .btn:hover { background: #000; }
+.ficha .form__ok { background: var(--noche); color: var(--c); }
+.ficha__dorso.enviado .form__ok { display: block; }
+.fichas__legal { margin-top: 20px; }
+.campo { display: grid; gap: 10px; font-size: 15px; font-weight: 600; }
+.campo small { font-weight: 400; opacity: .55; font-size: 14px; margin-top: -2px; }
+.campo input, .campo select, .campo textarea {
+  font: inherit; font-weight: 400; font-size: 16px; color: var(--crema);
+  padding: 13px 20px; border-radius: var(--esquina);
+  border: 1px solid rgba(255, 249, 242, .2); background: var(--noche);
+}
+.campo select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 22px) 50%, calc(100% - 17px) 50%; background-size: 5px 5px; background-repeat: no-repeat; }
+.campo textarea { border-radius: var(--esquina); min-height: 96px; resize: vertical; }
+.campo input:focus, .campo select:focus, .campo textarea:focus { outline: none; border-color: var(--crema); }
+.form__legal { font-size: 14px; opacity: .55; }
+.form__ok { display: none; padding: 14px 18px; border-radius: var(--esquina); background: var(--verde-2); color: var(--noche); font-weight: 600; }
+
+/* ---------- Diálogo (original: mismo formulario) ---------- */
+dialog.dialogo { border: 0; padding: 0; border-radius: var(--esquina); width: calc(100% - 24px); max-width: 1180px; max-height: calc(100svh - 32px); overflow-y: auto; background: var(--noche); color: var(--crema); }
+dialog.dialogo::backdrop { background: rgba(5, 8, 10, .75); backdrop-filter: blur(4px); }
+.dialogo__cuerpo { padding: clamp(24px, 4vw, 48px); }
+.dialogo .cerrar { position: absolute; top: 16px; right: 18px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255, 249, 242, .3); background: none; font-size: 22px; line-height: 1; }
+
+/* ---------- Preguntas (original) ---------- */
+.faq { max-width: 768px; }
+.faq details { border-top: 1px solid rgba(255, 249, 242, .1); }
+.faq details:last-child { border-bottom: 1px solid rgba(255, 249, 242, .1); }
+.faq summary { list-style: none; cursor: pointer; padding: 22px 48px 22px 0; position: relative; font-family: var(--titulo); font-weight: 700; font-size: 20px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 0; top: 50%; transform: translateY(-50%); width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--amarillo); color: var(--amarillo); display: grid; place-items: center; font-family: var(--texto); font-size: 16px; font-weight: 400; transition: transform .2s; }
+.faq details[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+.faq details p { padding: 0 48px 22px 0; opacity: .78; max-width: 62ch; }
+
+/* ---------- Cierre (original) ---------- */
+.cierre { text-align: center; padding-bottom: 0; }
+.cierre h2 { font-size: clamp(36px, 4.6vw, 60px); max-width: 18ch; margin-inline: auto; }
+.cierre .btn { margin-top: 40px; font-size: 16px; padding: 14px 24px; }
+.pie { margin-top: 96px; border-top: 1px solid rgba(255, 249, 242, .12); padding-block: 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 15px; text-align: left; }
+.pie span { opacity: .65; }
+
+/* =========================================================
+   RECORRIDO · versión B
+   El fondo lo pinta el <body> según la sección que está en el
+   centro de la pantalla (data-fondo): un fundido continuo.
+   ========================================================= */
+body { transition: background-color .7s ease, color .7s ease; }
+body[data-fondo="noche"]    { background: var(--noche);    color: var(--crema); --em: var(--violeta-2); }
+body[data-fondo="petroleo"] { background: var(--petroleo); color: var(--crema); --em: var(--verde-2); }
+body[data-fondo="amarillo"] { background: var(--amarillo); color: var(--noche); --em: #fff; }
+body[data-fondo="verde"]    { background: var(--verde);    color: var(--noche); --em: #fff; }
+body[data-fondo="violeta"]  { background: var(--violeta);  color: var(--noche); --em: #fff; }
+body[data-fondo="rosa"]     { background: var(--rosa);     color: var(--noche); --em: #fff; }
+
+.paso-r__titulo { font-size: clamp(40px, 6vw, 84px); margin-top: 18px; max-width: 13ch; }
+.paso-r__titulo em { font-style: normal; color: var(--em); transition: color .7s; }
+.paso-r__texto { font-size: clamp(17px, 1.5vw, 20px); max-width: 44ch; margin-top: 22px; opacity: .85; }
+.paso-r__frase { border-left: 2px solid currentColor; padding-left: clamp(18px, 3vw, 36px); }
+.paso-r__frase .kicker { margin-bottom: 16px; }
+
+.frase { font-family: var(--titulo); font-weight: 800; line-height: 1.12; letter-spacing: -0.01em; font-size: clamp(32px, 4.4vw, 64px); }
+.frase .cae { transition: opacity .6s; }
+
+.oirlo__acciones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.audio { display: flex; align-items: center; gap: 16px; margin-top: 40px; padding: 18px 22px; border-radius: var(--esquina); border: 1px solid rgba(255, 249, 242, .18); max-width: 520px; }
+.audio__play { width: 56px; height: 56px; flex: none; border-radius: 50%; border: 0; background: var(--crema); color: var(--noche); display: grid; place-items: center; font-size: 18px; }
+.audio__info strong { display: block; font-size: 16px; }
+.audio__info span { font-size: 14px; opacity: .65; }
+
+/* Línea punteada amarilla entre los post-its de Formato */
+.paso:not(:last-child)::after {
+  content: ""; position: absolute; top: 64px; right: -34px;
+  width: 34px; border-top: 2px dashed var(--amarillo-2);
+  transform: rotate(var(--lr, 12deg)); transform-origin: left center;
+}
+@media (max-width: 960px) { .paso::after { display: none; } }
+
+/* =========================================================
+   02–07 · ESCENA FIJA
+   La escena queda clavada (sticky) mientras el contenedor .fijo
+   ocupa 6 pantallas de scroll. main.js marca el paso activo.
+   Reglas de transición:
+   - El texto que sale se va hacia el lado del que vino el scroll
+     (arriba si bajás, abajo si subís) y el que entra llega del otro.
+   - El que entra arranca un poco después (solapan ~0.25s) y escalona
+     kicker → título → texto, para que no se vea un "salto".
+   - La frase es una sola: cada letra cambia de estado con una ola
+     de izquierda a derecha.
+   ========================================================= */
+@property --min { syntax: "<number>"; inherits: true; initial-value: 1; }
+
+/* +0.5: el último paso también queda fijo una pantalla entera antes de soltarse */
+.fijo { position: relative; height: calc((var(--pasos) + .5) * 100svh); }
+.ancla { position: absolute; left: 0; width: 1px; height: 1px; top: calc(var(--n) * 100svh); scroll-margin-top: 0; }
+
+.escena {
+  position: sticky; top: 0;
+  height: 100svh;
+  display: flex; align-items: center;
+  padding-top: var(--nav-alto);
+  overflow: hidden;
+  transition: background-color .9s ease;
+}
+.escena__grilla { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(32px, 6vw, 96px); align-items: center; width: min(100%, var(--ancho)); }
+@media (max-width: 860px) { .escena__grilla { grid-template-columns: 1fr; gap: 28px; } }
+.escena__textos, .escena__derecha { display: grid; align-items: center; }
+.capa, .capa-d { grid-area: 1 / 1; }
+
+/* Capas de texto: estado por defecto = "abajo" (todavía no llegó) */
+.capa > * {
+  opacity: 0;
+  transform: translateY(32px);
+  filter: blur(6px);
+  transition: opacity .28s ease, transform .4s cubic-bezier(.4, 0, 1, 1), filter .28s ease;
+}
+/* Ya pasó: quedó "arriba" */
+.capa.antes > * { transform: translateY(-32px); }
+/* Activa: entra escalonada, un poco después de que arranca la salida */
+.capa.activa > * {
+  opacity: 1; transform: none; filter: none;
+  transition: opacity .6s ease, transform .75s cubic-bezier(.16, 1, .3, 1), filter .6s ease;
+}
+.capa.activa > :nth-child(1) { transition-delay: .26s; }
+.capa.activa > :nth-child(2) { transition-delay: .33s; }
+.capa.activa > :nth-child(3) { transition-delay: .42s; }
+.capa:not(.activa), .capa-d:not(.activa) { pointer-events: none; }
+
+/* Capas de la derecha: fundido con un leve desplazamiento */
+.capa-d { opacity: 0; transform: translateY(24px); transition: opacity .28s ease, transform .4s cubic-bezier(.4, 0, 1, 1); }
+.capa-d.antes { transform: translateY(-24px); }
+.capa-d.activa { opacity: 1; transform: none; transition: opacity .7s ease .34s, transform .8s cubic-bezier(.16, 1, .3, 1) .34s; }
+
+.escena .paso-r__titulo { margin-top: 18px; }
+.escena .oirlo__acciones { margin-top: 24px; }
+.escena .audio { margin-top: 0; }
+.escena .escena 
+/* ---------- La frase: se desarma y se vuelve a armar en cada paso ----------
+   Cada letra es un inline-block con dos números al azar (--r, --g) que
+   le dan su propio desvío y giro. --dir es 1 si se scrollea hacia abajo
+   y -1 hacia arriba: las letras salen hacia donde va el scroll y las
+   nuevas entran desde el lado contrario.
+   Estados de .frase-caja:
+   - (nada)  armada, cada letra en su lugar con el estado de la pérdida
+   - .fuera  se desarma: las letras se dispersan y se apagan en ola
+   - .reset  instante sin transición que ubica las letras del lado de entrada */
+.frase--morph { opacity: 1; filter: blur(0); transition: opacity .8s ease, filter .8s ease, --min .8s ease; }
+.frase--morph .frase__in { display: inline; animation: pulso 3.2s ease-in-out infinite; }
+@keyframes pulso { 0%, 100% { opacity: 1; } 50% { opacity: var(--min); } }
+.frase--morph .w { display: inline-block; white-space: nowrap; }
+.frase--morph .l {
+  display: inline-block;
+  opacity: 1; transform: none; filter: blur(0);
+  transition:
+    opacity .55s ease,
+    transform .75s cubic-bezier(.16, 1, .3, 1),
+    filter .55s ease;
+  transition-delay: calc(var(--x) * .3s + var(--r) * .1s);
+}
+
+/* Desarmado */
+.frase-caja.fuera .l {
+  opacity: 0;
+  filter: blur(5px);
+  transform:
+    translateY(calc(var(--dir, 1) * -1 * (.25em + var(--r) * .6em)))
+    translateX(calc((var(--g) - .5) * .5em))
+    rotate(calc((var(--g) - .5) * 40deg));
+  transition:
+    opacity .28s ease,
+    transform .4s cubic-bezier(.5, 0, .9, .5),
+    filter .28s ease;
+  transition-delay: calc(var(--x) * .12s + var(--r) * .06s);
+}
+/* Posición de entrada (del lado contrario), sin transición */
+.frase-caja.reset .l {
+  transition: none !important;
+  opacity: 0;
+  filter: blur(5px);
+  transform:
+    translateY(calc(var(--dir, 1) * (.25em + var(--g) * .6em)))
+    translateX(calc((var(--r) - .5) * .5em))
+    rotate(calc((var(--r) - .5) * -40deg));
+}
+
+/* Estados de cada pérdida (aplican cuando la frase está armada) */
+.frase--morph[data-estado="conductiva"]     { opacity: .6; --min: .2; }
+.frase-caja:not(.fuera):not(.reset) .frase--morph[data-estado="neurosensorial"] .cae { opacity: 0; }
+.frase-caja:not(.fuera):not(.reset) .frase--morph[data-estado="unilateral"] .l { opacity: clamp(0, calc((0.88 - var(--x)) / 0.42), 1); }
+.frase--morph[data-estado="bilateral"]      { opacity: .45; filter: blur(2.4px); }
+.frase-caja:not(.fuera):not(.reset) .frase--morph[data-estado="bilateral"] .cae { opacity: 0; }
+
+/* ---------- La línea vertical: se dibuja a mano, alternando el sentido ----------
+   mano-alzada.js la dibuja como un trazo (.mano-barra, pathLength 1).
+   Cada paso tiene su sentido (data-linea en .frase-caja, lo pone main.js):
+   "baja" se dibuja de arriba hacia abajo y se borra en el mismo sentido;
+   "sube" se dibuja de abajo hacia arriba y se borra igual. Como los pasos
+   alternan, la línea parece que va y vuelve. */
+.escena .paso-r__frase { border-left: 0; position: relative; }
+.frase-caja .linea {
+  position: absolute; left: 0; top: 0; bottom: 0; width: 2px;
+  background: currentColor;
+}
+.frase-caja .mano-barra {
+  stroke-dasharray: 1 1; stroke-dashoffset: 0;
+  transition: stroke-dashoffset .8s cubic-bezier(.45, .05, .25, 1) .12s;
+}
+.frase-caja.fuera .mano-barra { transition: stroke-dashoffset .38s cubic-bezier(.5, 0, .9, .5); }
+.frase-caja[data-linea="baja"].fuera .mano-barra { stroke-dashoffset: -1; }
+.frase-caja[data-linea="sube"].fuera .mano-barra { stroke-dashoffset: 1; }
+.frase-caja.reset .mano-barra { transition: none; }
+.frase-caja.fuera:not([data-linea]) .mano-barra { stroke-dashoffset: 1; }  /* antes de la primera frase */
+.frase-caja[data-linea="baja"].reset .mano-barra { stroke-dashoffset: 1; }
+.frase-caja[data-linea="sube"].reset .mano-barra { stroke-dashoffset: -1; }
+/* El rótulo "La misma frase" acompaña, más suave */
+.frase-caja .kicker { transition: opacity .5s ease .2s; }
+.frase-caja.fuera .kicker, .frase-caja.reset .kicker { opacity: 0; transition: opacity .25s ease; }
+
+/* ---------- Indicador de pasos ----------
+   Una sola línea vertical a mano alzada (con dos vueltitas) que se va
+   dibujando hacia abajo con el scroll, hasta el paso actual. La línea
+   que falta se ve tenue; la punta es un puntito, como un lápiz.
+   Blanco o negro según el fondo (currentColor); en el 06, el verde del dibujo. */
+.indicador {
+  position: absolute; right: clamp(12px, 2.5vw, 32px); top: 50%; transform: translateY(-50%);
+  display: flex; flex-direction: column; gap: 22px; z-index: 3;
+  padding-right: 40px;
+  transition: opacity .9s, color .7s ease;
+}
+.indicador[data-paso="5"] { color: var(--verde-2); }
+.guia-linea { position: absolute; right: 0; top: -4px; width: 40px; height: 232px; overflow: visible; pointer-events: none; }
+.guia-linea path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.guia-linea__base { opacity: .22; }
+.guia-linea__hecha { transition: stroke-dashoffset .25s linear; }
+.guia-linea__punta { fill: currentColor; transition: cx .25s linear, cy .25s linear; }
+.indicador a { display: flex; align-items: center; justify-content: flex-end; text-decoration: none; height: 14px; width: 64px; margin-right: -40px; padding-right: 48px; }
+.indicador span { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; opacity: 0; transform: translateX(6px); transition: opacity .4s, transform .4s; }
+.indicador a:hover span, .indicador a[aria-current] span { opacity: .9; transform: none; }
+@media (max-width: 860px) { .indicador { right: 4px; } .indicador span { display: none; } }
+
+/* ---------- 07: apagar la luz ---------- */
+.escena.apagada { background-color: #000; }
+.escena__textos { transition: opacity .9s; }
+.escena.apagada .escena__textos, .escena.apagada .indicador { opacity: .2; }
+
+/* ---------- Celular: que entre todo en una pantalla ---------- */
+@media (max-width: 860px) {
+  .escena .paso-r__titulo { font-size: clamp(34px, 9vw, 48px); margin-top: 12px; }
+  .escena .paso-r__texto { font-size: 15px; margin-top: 14px; }
+  .escena .frase { font-size: clamp(26px, 7.5vw, 36px); }
+  .escena   .escena .contenedor { padding-right: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .capa > *, .capa.antes > *, .capa-d, .capa-d.antes { transform: none; filter: none; }
+  .frase--morph .frase__in { animation: none; }
+  .frase--morph .l, .frase-caja.fuera .l, .frase-caja.reset .l { transform: none !important; filter: none; transition-delay: 0s; }
+}
+
+/* =========================================================
+   06 · CILINDRO DE PREGUNTAS
+   Las preguntas están pegadas a la cara de un cilindro que gira
+   sobre el eje horizontal. main.js calcula, según el scroll, qué
+   pregunta va al frente y gira cada una (rotateX + translateZ).
+   ========================================================= */
+.cilindro {
+  --radio: 3em;
+  position: relative;
+  height: 6.2em;
+  font-family: var(--titulo); font-weight: 800;
+  font-size: clamp(22px, 2.2vw, 34px);
+  line-height: 1.2;
+  perspective: 34em;
+  perspective-origin: 40% 50%;
+  /* Las puntas se funden con el fondo */
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
+          mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
+}
+.cilindro__rueda {
+  position: absolute; inset: 0;
+  margin: 0; padding: 0; list-style: none;
+  transform-style: preserve-3d;
+  transform: translateZ(calc(var(--radio) * -1));
+}
+.cilindro__rueda li {
+  position: absolute; left: 0; top: 50%;
+  height: 1.2em; margin-top: -.6em;
+  white-space: nowrap;
+  transform-origin: 0 50%;
+  backface-visibility: hidden;
+  will-change: transform, opacity, filter;
+}
+@media (max-width: 860px) { .cilindro { font-size: 22px; } }
+
+/* ---------- Títulos de la escena: nunca más anchos que su columna ----------
+   La columna de textos es un contenedor; el título toma el menor entre su
+   tamaño normal y el 10,5 % del ancho de la columna ("neurosensorial", la
+   palabra más larga, ocupa unas 9,3 veces el tamaño de la letra). */
+.escena__textos { container-type: inline-size; }
+.escena .paso-r__titulo { font-size: min(clamp(40px, 6vw, 84px), 10.5cqi); max-width: none; }
+.escena .capa { min-width: 0; }
+
+/* ---------- Cilindro centrado entre el texto y la guía ----------
+   main.js mide el espacio libre entre la columna de textos y el indicador
+   y pasa su centro (--cx) y el ancho disponible al cilindro. */
+.cilindro__rueda li { left: var(--cx, 50%); text-align: center; transform-origin: 50% 50%; }
+
+/* Escena más ancha y con más lugar para los títulos; el margen derecho
+   deja espacio para la guía de pasos. */
+.escena .escena__grilla {
+  width: min(100%, 1360px);
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  padding-right: max(var(--pad), 88px);
+}
+@media (max-width: 860px) { .escena .escena__grilla { grid-template-columns: 1fr; padding-right: 44px; } }
+
+/* ---------- Hero centrado ---------- */
+.hero .contenedor { text-align: center; display: flex; flex-direction: column; align-items: center; }
+.hero__titulo { max-width: 14ch; }
+.hero__bajada { max-width: 30ch; }
+.hero__acciones { justify-content: center; }
+
+/* ---------- Hero: teaser de fondo ----------
+   El video cubre toda la pantalla; encima va una capa que oscurece
+   el centro (donde está el texto) y funde los bordes con el negro. */
+.hero__fondo { position: absolute; inset: 0; z-index: 0; overflow: hidden; background: var(--noche); }
+.hero__video { width: 100%; height: 100%; object-fit: cover; display: block; opacity: .9; }
+.hero__fondo::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 55% at 50% 50%, rgba(5, 8, 10, .62) 0%, rgba(5, 8, 10, .35) 60%, rgba(5, 8, 10, .15) 100%),
+    linear-gradient(180deg, rgba(5, 8, 10, .55) 0%, transparent 22%, transparent 70%, var(--noche) 100%);
+}
+.hero .contenedor { position: relative; z-index: 1; }
+@media (prefers-reduced-motion: reduce) { .hero__video { display: none; } .hero__fondo { background: var(--noche) url("media/teaser-poster.jpg") center / cover; } }
+.hero .btn:not(.btn--lleno) { background: rgba(5, 8, 10, .45); backdrop-filter: blur(6px); border-color: rgba(255, 249, 242, .45); }
+
+/* ---------- Botón de sonido del teaser ---------- */
+.sonido {
+  margin-top: 18px;
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 10px 18px 10px 14px; border-radius: var(--esquina);
+  border: 1px solid rgba(255, 249, 242, .35);
+  background: rgba(5, 8, 10, .45); backdrop-filter: blur(6px);
+  color: var(--crema); font-family: var(--titulo); font-weight: 700; font-size: 14px;
+  transition: border-color .2s, background .2s;
+}
+.sonido:hover { border-color: var(--crema); }
+.sonido svg { width: 20px; height: 20px; }
+.sonido .sonido__on, .sonido[aria-pressed="true"] .sonido__off { display: none; }
+.sonido[aria-pressed="true"] .sonido__on { display: block; }
+.sonido[aria-pressed="true"] { background: var(--crema); color: var(--noche); border-color: var(--crema); }
+
+/* =========================================================
+   VOCES · los post-its se pegan en la pared al scrollear
+   main.js pone en cada post-it:
+     --e   0 = suelto (levantado, girado, corrido)  →  1 = pegado
+     --dx/--dy  de dónde viene (px)   --r0  giro inicial
+   La cinta aparece recién al final, cuando "se pega".
+   ========================================================= */
+.voces .postit[data-vuela] {
+  --e: 1; --dx: 0; --dy: 0; --r0: 0deg;
+  transform:
+    translate(calc(var(--dx) * (1 - var(--e)) * 1px), calc(var(--dy) * (1 - var(--e)) * 1px))
+    rotate(calc(var(--r0) * (1 - var(--e)) + var(--r, 0deg) * var(--e)))
+    scale(calc(1 + .14 * (1 - var(--e))));
+  box-shadow:
+    0 calc(14px + 46px * (1 - var(--e))) calc(24px + 40px * (1 - var(--e))) -12px
+    rgb(20 54 66 / calc(.35 - .12 * (1 - var(--e))));
+  opacity: clamp(0, calc(var(--e) * 4), 1);
+  will-change: transform;
+}
+.voces .postit[data-vuela]::before {
+  opacity: clamp(0, calc((var(--e) - .82) * 6), 1);
+  transform: translateX(-50%) rotate(var(--rc, -2deg)) scaleX(clamp(.3, calc(.3 + (var(--e) - .82) * 4), 1));
+}
+.voces .postit--vacio[data-vuela] { box-shadow: none; }
+/* Los post-its que vienen desde los costados no generan scroll horizontal */
+.voces { overflow-x: clip; }
+
+/* =========================================================
+   FORMATO · el hilo y las fichas
+   .formato__pista mide varias pantallas y .formato__escena queda
+   fija (sticky). main.js calcula el avance y pone:
+     en .formato        --hilo  (0 a 1, cuánto se dibujó el hilo)
+     en cada .paso-col  --pin   (la chinche aparece con un rebote)
+                        --e     (0 plegada → 1 colgando, con balanceo)
+                        --t     (avance lineal, para opacidades)
+   ========================================================= */
+.formato { overflow-x: clip; }   /* el hilo llega hasta los bordes de la pantalla sin generar scroll horizontal */
+.formato__pista { position: relative; height: 300svh; }
+.formato__escena {
+  position: sticky; top: 0; height: 100svh;
+  display: flex; align-items: center;
+  padding-top: var(--nav-alto);
+  overflow: hidden;
+}
+.formato .titulo-seccion { font-size: clamp(32px, 3.6vw, 52px); }
+.formato .bajada { margin-top: 10px; }
+.formato .formato__fila { margin-top: 72px; gap: 36px; }
+/* Aire al final de "Cómo es" (antes lo daba la nota "Está pensada para personas oyentes", que se sacó el 10/12) */
+.formato { padding-bottom: clamp(72px, 9vw, 112px); }
+
+/* El hilo: una línea punteada (petróleo sobre el fondo crema) que pasa por las chinches */
+.hilo { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 0; }
+.hilo__trazo { fill: none; stroke: var(--petroleo); stroke-width: 2; stroke-dasharray: 6 7; stroke-linecap: round; }
+
+/* Columna: lleva el desfase vertical; la chinche va aparte de la ficha */
+.paso-col { position: relative; z-index: 1; transform: translateY(var(--y, 0)); --pin: 1; --e: 1; --t: 1; }
+.paso-col .paso__chinche {
+  top: -40px; z-index: 3;
+  transform: translateX(-50%) scale(var(--pin));
+}
+/* La ficha cuelga de su borde de arriba y se despliega girando hacia abajo */
+.formato .paso {
+  transform-origin: 50% 0;
+  transform:
+    perspective(1100px)
+    rotateX(calc((1 - var(--e)) * -92deg))
+    rotate(calc(var(--r, 0deg) * var(--t)));
+  opacity: clamp(0, calc(var(--t) * 6), 1);
+  box-shadow: 0 calc(20px * var(--t)) calc(30px * var(--t)) -16px rgba(0, 0, 0, .3);
+}
+.formato .paso::after { display: none; }   /* los conectores viejos los reemplaza el hilo */
+.formato .paso::before { opacity: clamp(0, calc((var(--t) - .55) * 4), 1); }
+.formato .paso > * { opacity: clamp(0, calc((var(--t) - .45) * 2.6), 1); }
+
+/* Celular / tablet y "reducir movimiento": sin fijar y todo a la vista */
+@media (max-width: 960px) {
+  .formato__pista { height: auto; }
+  .formato__escena { position: static; height: auto; padding-block: 96px 48px; }
+  .hilo { display: none; }
+  .paso-col { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .formato__pista { height: auto; }
+  .formato__escena { position: static; height: auto; padding-block: 96px 48px; }
+}
+/* Fichas un poco más compactas dentro de la escena fija */
+.formato .paso { padding: 38px 26px 28px; }
+.formato .paso h3 { font-size: 30px; margin: 10px 0 10px; }
+.formato .paso p:not(.kicker) { font-size: 17px; }
+/* Si la escena no entra en la pantalla, main.js la achica (--encaje) */
+.formato__escena > .contenedor { transform: scale(var(--encaje, 1)); transform-origin: 50% 50%; }
+
+/* =========================================================
+   ESPACIOS · rueda de íconos
+   .espacios__pista mide varias pantallas; .espacios__escena queda fija.
+   main.js calcula qué espacio va al frente (f, con decimales) y gira
+   cada ícono sobre la rueda (rotateY + translateZ). Los textos se
+   deslizan de costado sincronizados con el giro.
+   ========================================================= */
+.espacios__pista { position: relative; height: 340svh; }
+.espacios__escena {
+  position: sticky; top: 0; height: 100svh;
+  display: flex; align-items: center;
+  padding-top: var(--nav-alto);
+  overflow: hidden;
+}
+.espacios__contenido { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.espacios__cabecera .titulo-seccion { font-size: clamp(32px, 3.6vw, 52px); max-width: none; }
+.espacios__cabecera .bajada { margin-inline: auto; }
+
+/* La rueda */
+.rueda-iconos {
+  --radio: 360px;
+  position: relative;
+  width: 100%; height: clamp(180px, 31svh, 280px);
+  margin-top: clamp(20px, 4svh, 44px);
+  perspective: 1100px;
+}
+.rueda-iconos__giro {
+  position: absolute; inset: 0;
+  transform-style: preserve-3d;
+  transform: translateZ(calc(var(--radio) * -1));
+}
+.icono-cara {
+  position: absolute; left: 50%; top: 50%;
+  width: clamp(170px, 30svh, 270px); aspect-ratio: 1;
+  margin-left: calc(clamp(170px, 30svh, 270px) / -2);
+  margin-top: calc(clamp(170px, 30svh, 270px) / -2);
+  border-radius: 50%;
+  background: #fff;   /* sin contorno: solo el círculo blanco con su sombra */
+  box-shadow: 0 24px 40px -24px rgba(20, 54, 66, .35);
+  display: grid; place-items: center;
+  color: var(--verde-texto);
+  backface-visibility: hidden;
+  will-change: transform, opacity, filter;
+}
+.icono-cara svg { width: 46%; height: 46%; }
+
+/* Los textos: todos en la misma celda, se cruzan de costado */
+.espacios__textos { display: grid; width: min(100%, 560px); margin-top: clamp(18px, 3svh, 32px); }
+.espacio-texto { grid-area: 1 / 1; will-change: transform, opacity; }
+.espacio-texto__icono { display: none; }
+.espacio-texto h3 { font-size: clamp(26px, 2.6vw, 36px); letter-spacing: -0.02em; }
+.espacio-texto p { margin-top: 12px; font-size: 18px; opacity: .85; }
+
+/* Puntos */
+.espacios__puntos { display: flex; gap: 10px; margin-top: clamp(20px, 3.5svh, 36px); }
+.espacios__puntos button {
+  width: 10px; height: 10px; padding: 0; border-radius: 999px; border: 0;
+  background: var(--petroleo); opacity: .25;
+  transition: width .35s cubic-bezier(.16, 1, .3, 1), opacity .35s;
+}
+.espacios__puntos button[aria-current] { width: 28px; opacity: 1; }
+
+.espacios__pie { padding-bottom: clamp(80px, 10vw, 112px); }
+.espacios__pie .fechas { margin-top: 18px; }
+
+/* Sin movimiento: lista simple, sin fijar */
+@media (prefers-reduced-motion: reduce) {
+  .espacios__pista { height: auto; }
+  .espacios__escena { position: static; height: auto; padding-block: 96px 48px; }
+  .rueda-iconos, .espacios__puntos { display: none; }
+  .espacios__textos { gap: 32px; }
+  .espacio-texto { grid-area: auto; }
+  .espacio-texto__icono { display: inline-block; width: 40px; height: 40px; color: var(--verde-texto); }
+  .espacio-texto__icono svg { width: 100%; height: 100%; }
+}
+
+/* =========================================================
+   06 · DIBUJO A MANO ALZADA
+   Debajo del cilindro, centrado con él y cortado por el borde de abajo.
+   - El cuerpo se traza al entrar al 06 (.dibujado), trazo por trazo.
+   - La maraña se enreda según el scroll: main.js le cambia el
+     stroke-dashoffset con el avance del cilindro.
+   - El filtro #temblor hace "hervir" la línea, como dibujo animado.
+   Color: el mismo de "por dentro".
+   ========================================================= */
+.capa-d[data-pasos="5"] { position: relative; }
+.dibujo {
+  position: absolute; top: 100%; left: var(--cx, 50%);
+  width: clamp(200px, 16vw, 260px); height: auto;
+  margin-top: 2svh;
+  transform: translateX(-50%);
+  overflow: visible;
+  color: var(--verde-2);
+}
+.dibujo path { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.dibujo path.fino { stroke-width: 1.2; opacity: .7; }
+.dibujo__maraña { stroke-width: 1.5 !important; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.dibujo__cuerpo path {
+  stroke-dasharray: 1; stroke-dashoffset: 1;
+  transition: stroke-dashoffset .35s ease-in;
+}
+.dibujo.dibujado .dibujo__cuerpo path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1.1s cubic-bezier(.45, .05, .25, 1);
+  transition-delay: calc(.35s + var(--i) * .12s);
+}
+/* Celular: el tipito va debajo del cilindro, más chico, cortado por el borde
+   de abajo igual que en desktop. El texto del 06 se achica para hacer lugar. */
+@media (max-width: 860px) {
+  .capa-d[data-pasos="5"] > .dibujo { width: clamp(130px, 38vw, 170px); margin-top: 1svh; }
+  .escena .capa[data-paso="5"] .paso-r__titulo { font-size: clamp(28px, 7.5vw, 40px); }
+  .escena .capa[data-paso="5"] .paso-r__texto { font-size: 14px; margin-top: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .dibujo__trazos { filter: none; } }
+/* En el 06, cilindro y dibujo suben juntos para que entren cabeza y hombros */
+@media (min-width: 861px) {
+  .capa-d[data-pasos="5"] > .cilindro { position: relative; top: -14svh; }
+  .capa-d[data-pasos="5"] > .dibujo { margin-top: calc(2svh - 14svh); }
+}
+/* Figura un poco más chica y más separada del cilindro */
+.dibujo { width: clamp(175px, 13.5vw, 225px); }
+@media (min-width: 861px) { .capa-d[data-pasos="5"] > .dibujo { margin-top: calc(7svh - 14svh); } }
+
+/* ---------- Quiénes somos (reemplaza "Quién facilita") ----------
+   Tres personas en fila; en celular, una debajo de la otra.
+   Las fotos de Valentino y Beltrán son provisorias (iniciales). */
+.equipo__grilla { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(32px, 4vw, 56px); align-items: start; }
+@media (max-width: 860px) { .equipo__grilla { grid-template-columns: 1fr; gap: 56px; } }
+.persona .foto { max-width: 260px; border-width: 8px; border-radius: var(--esquina); transform: rotate(var(--r, -3deg)); margin-bottom: 28px; }
+.persona h3 { font-size: clamp(22px, 2vw, 28px); letter-spacing: -0.01em; }
+.persona .rol { color: var(--verde-texto); font-family: var(--titulo); font-weight: 700; font-size: 16px; margin: 8px 0 16px; }
+.persona p + p { margin-top: 12px; }
+.foto--pendiente { aspect-ratio: 329 / 379; background: var(--petroleo); display: grid; place-items: center; }
+.foto--pendiente span { font-family: var(--titulo); font-weight: 800; font-size: 56px; color: var(--crema); opacity: .35; }
+@media (max-width: 860px) { .persona .foto { max-width: 190px; margin-bottom: 22px; } }
+
+/* =========================================================
+   Bordes a mano alzada (mano-alzada.js)
+   El borde CSS sigue ocupando su lugar pero no se pinta: lo reemplaza
+   un SVG con el trazo dibujado a mano. Si el JS no corre, se ven los
+   bordes de siempre.
+   ========================================================= */
+.mano { border-image: linear-gradient(transparent, transparent) 1 !important; }
+.frase-caja .linea.mano { background: transparent; overflow: visible; }
+/* El "+" de la FAQ: el círculo lo dibuja mano-alzada.js en el <summary> */
+.faq summary.mano::after { border-image: linear-gradient(transparent, transparent) 1; }
+.mano-trazo { position: absolute; pointer-events: none; overflow: visible; z-index: 0; }
+
+/* =========================================================
+   Estela de colores que sigue al cursor (estela.js)
+   - Hero: el título es la máscara; su fondo (la estela + su color de
+     siempre) se recorta a las letras.
+   - Secciones de fondo claro: la estela se ve entera, por detrás del
+     contenido. Se funde hacia los bordes de la sección y se apaga si el
+     fondo deja de ser claro (p. ej. Voces "apagada").
+   ========================================================= */
+.estela-texto {
+  background-image: linear-gradient(var(--estela-base), var(--estela-base));
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+}
+.estela-fondo {
+  position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  overflow: clip;                /* el canvas no se sale de la sección (clip, no hidden: hidden rompería el sticky) */
+  opacity: 0; transition: opacity .8s;
+}
+/* El canvas mide lo que la pantalla y queda pegado (sticky) mientras la
+   sección la cubre: lo sostiene el navegador, así no rebota al scrollear */
+.estela-fondo canvas { position: sticky; top: 0; display: block; }
+.estela-fondo.prendida { opacity: 1; }
+
+/* Frases destacadas en los post-its de Voces (10/12) */
+.postit strong { font-weight: 700; }
+
+/* ---------- Agregados al integrar en casacusia.org ---------- */
+/* Cuenta regresiva debajo de cada fecha (cuenta-regresiva.js) */
+.fecha__faltan { display: block; margin-top: 10px; font-style: normal; font-size: 15px; min-height: 1.6em; }
+.fecha__faltan b { font-family: var(--titulo); font-size: 26px; letter-spacing: -0.02em; margin-right: 2px; }
+/* Campo trampa de los formularios: invisible para personas, lo completan los bots */
+.trampa { position: absolute; left: -9999px; top: 0; width: 1px; height: 1px; overflow: hidden; }

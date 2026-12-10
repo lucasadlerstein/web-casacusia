@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>¿Cómo oye quien no oye? · Casacusia</title>
+  <meta name="description" content="17 minutos a oscuras para oír como oye una persona con sordera, hipoacusia o pérdida auditiva, y después conversar sobre lo que nos pasó. Llevala a tu empresa, tu escuela o tu institución.">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="/apple-icon.png">
+  <link rel="canonical" href="https://casacusia.org/experiencia-inmersiva">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CASACUSIA">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:title" content="¿Cómo oye quien no oye? Una experiencia inmersiva de Casacusia sobre la sordera e hipoacusia">
+  <meta property="og:description" content="17 minutos a oscuras para oír como oye una persona con sordera, hipoacusia o pérdida auditiva, y después conversar sobre lo que nos pasó. Llevala a tu empresa, tu escuela o tu institución.">
+  <meta property="og:url" content="https://casacusia.org/experiencia-inmersiva">
+  <meta property="og:image" content="https://casacusia.org/og-default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Formularios: dirección a la que se mandan los datos (POST con JSON).
+       La atiende app/api/experiencia/route.ts: guarda en Supabase y avisa por mail. -->
+  <meta name="casacusia-form-endpoint" content="/api/experiencia">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "¿Cómo oye quien no oye? Una experiencia inmersiva de Casacusia sobre la sordera e hipoacusia", "url": "https://casacusia.org/experiencia-inmersiva", "inLanguage": "es-AR", "isPartOf": {"@type": "WebSite", "name": "CASACUSIA", "url": "https://casacusia.org"}, "about": {"@type": "Event", "name": "¿Cómo oye quien no oye?", "duration": "PT17M", "organizer": {"@type": "NGO", "name": "Fundación Casacusia", "url": "https://casacusia.org"}}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Es para personas sin pérdida auditiva?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Está pensada para que quien oye entienda, con el cuerpo, cómo oye una persona con sordera o hipoacusia. Y muchas personas con pérdida auditiva la eligen para vivirla junto a su familia, sus amistades o su trabajo."}}, {"@type": "Question", "name": "¿Cuánto cuesta?", "acceptedAnswer": {"@type": "Answer", "text": "Toda función privada es a beneficio de Casacusia. El valor depende del tipo de espacio (escuelas, empresas, gobierno e instituciones): contanos cuál es el tuyo en el formulario y te lo pasamos."}}, {"@type": "Question", "name": "¿La hacen fuera de Buenos Aires?", "acceptedAnswer": {"@type": "Answer", "text": "Queremos que llegue a todo el país. Contanos tu ciudad en el formulario: así sabemos dónde hay ganas de vivirla y organizamos las funciones según la demanda."}}]}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fuzzy+Bubbles:wght@400;700&family=Inter:wght@400;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/experiencia-inmersiva/styles.css?v=1">
+</head>
+<body>
+
+<!-- ===================== NAV (original) ===================== -->
+<header class="nav">
+  <div class="contenedor">
+    <a class="logo" href="#inicio" aria-label="Casacusia">
+      <img class="iso" src="/experiencia-inmersiva/media/isotipo-color.png" alt="">
+      <img class="letras-logo" src="/experiencia-inmersiva/media/letras-blanco.png" alt="CASACUSIA">
+    </a>
+    <ul class="nav__links">
+      <li><a href="#recorrido">El recorrido</a></li>
+      <li><a href="#voces">Voces</a></li>
+      <li><a href="#formato">Cómo es</a></li>
+      <li><a href="#espacios">Dónde</a></li>
+      <li><a href="#sala">La sala</a></li>
+      <li><a href="#preguntas">Preguntas</a></li>
+    </ul>
+    <button class="btn btn--lleno" data-abrir-dialogo>Llevarla a mi espacio</button>
+  </div>
+</header>
+
+<main>
+
+<!-- ===================== HERO (original) ===================== -->
+<section class="hero fondo-noche" id="inicio">
+  <!-- Fondo: el teaser (TeaserV2.mp4) recortado abajo para sacar los subtítulos quemados.
+       Arranca silenciado (los navegadores solo reproducen solos los videos sin sonido)
+       y en silencio repite los primeros 43,5 s, sin el logo final; el botón de sonido
+       lo reinicia con audio y lo muestra completo. -->
+  <div class="hero__fondo" aria-hidden="true">
+    <video class="hero__video" src="/experiencia-inmersiva/media/teaser-fondo.mp4" poster="/experiencia-inmersiva/media/teaser-poster.jpg" autoplay muted playsinline preload="auto"></video>
+  </div>
+
+  <div class="contenedor">
+    <p class="kicker">Experiencia inmersiva · 17 minutos · Sala a oscuras</p>
+    <h1 class="hero__titulo">¿Cómo oye quien no oye?</h1>
+    <p class="hero__bajada">Una experiencia inmersiva de Casacusia sobre la sordera e hipoacusia.</p>
+    <div class="hero__acciones">
+      <a class="btn btn--lleno" href="#recorrido">Empezar el recorrido ↓</a>
+      <button class="btn" data-abrir-dialogo>Llevarla a mi espacio</button>
+    </div>
+      <!-- Sonido del teaser: al activarlo arranca de cero para escucharse completo -->
+      <button class="sonido" type="button" data-sonido aria-pressed="false">
+        <svg class="sonido__off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4zM22 9l-6 6M16 9l6 6"/></svg>
+        <svg class="sonido__on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
+        <span data-sonido-texto>Activar sonido</span>
+      </button>
+  </div>
+</section>
+
+<!-- ===================== RECORRIDO · versión B (fondos de color) ===================== -->
+<div id="recorrido">
+
+  <!-- ===== 01–07 · ESCENA FIJA =====
+       La pantalla queda clavada (position: sticky) mientras se scrollea.
+       Cada paso ocupa 100svh de scroll; main.js elige el paso activo,
+       cambia el color del body y transiciona los textos. En cada cambio
+       la frase se desarma letra por letra y se vuelve a armar con la
+       pérdida del paso nuevo; la línea vertical se recoge y vuelve a crecer. -->
+  <section class="fijo" id="fijo" style="--pasos: 9">
+    <span class="ancla" id="sonido" style="--n:0"></span>
+    <span class="ancla" id="conductiva" style="--n:1"></span>
+    <span class="ancla" id="neurosensorial" style="--n:2"></span>
+    <span class="ancla" id="unilateral" style="--n:3"></span>
+    <span class="ancla" id="bilateral" style="--n:4"></span>
+    <span class="ancla" id="por-dentro" style="--n:5"></span>
+    <span class="ancla" id="oirlo" style="--n:8"></span>
+
+    <div class="escena" id="escena">
+      <div class="contenedor escena__grilla">
+
+        <!-- Columna izquierda: una capa de texto por paso -->
+        <div class="escena__textos">
+          <div class="capa" data-paso="0" data-fondo="noche">
+            <p class="kicker">01 / 07 · Afuera</p>
+            <h2 class="paso-r__titulo">Una frase <em>cualquiera</em></h2>
+            <p class="paso-r__texto">Alguien te habla. El sonido viaja por el aire, entra por la oreja y sigue camino hacia adentro. Cuando todo funciona, ni lo pensás.</p>
+          </div>
+          <div class="capa" data-paso="1" data-fondo="amarillo">
+            <p class="kicker">02 / 07 · Oído externo y medio</p>
+            <h2 class="paso-r__titulo">Sordera <em>conductiva</em></h2>
+            <p class="paso-r__texto">El sonido no logra pasar. Llega más débil, como si viniera de otra habitación. Lo propio (masticar, tu voz) se oye fuerte; lo de afuera, suave.</p>
+          </div>
+          <div class="capa" data-paso="2" data-fondo="verde">
+            <p class="kicker">03 / 07 · Cóclea y nervio auditivo</p>
+            <h2 class="paso-r__titulo">Sordera <em>neurosensorial</em></h2>
+            <p class="paso-r__texto">Se oye la voz, pero cuesta entender las palabras. Lo más común es perder primero los agudos: la p, la k, la t, la ch, la f, la s y la z desaparecen.</p>
+          </div>
+          <div class="capa" data-paso="3" data-fondo="violeta">
+            <p class="kicker">04 / 07 · Un solo oído</p>
+            <h2 class="paso-r__titulo">Sordera <em>unilateral</em></h2>
+            <p class="paso-r__texto">Un oído oye y el otro oye poco o nada. Lo que llega del lado afectado se pierde, y no se sabe de dónde viene el sonido: ¿adelante, atrás, izquierda, derecha?</p>
+          </div>
+          <div class="capa" data-paso="4" data-fondo="rosa">
+            <p class="kicker">05 / 07 · Los dos oídos</p>
+            <h2 class="paso-r__titulo">Sordera <em>bilateral</em></h2>
+            <p class="paso-r__texto">Cuando la pérdida está en los dos oídos no hay un lado bueno hacia donde girar la cabeza. Cada conversación pide atención completa, todo el día.</p>
+          </div>
+          <div class="capa" data-paso="5" data-fondo="petroleo">
+            <p class="kicker">06 / 07 · La cabeza</p>
+            <h2 class="paso-r__titulo">Y mientras tanto, <em>por dentro</em></h2>
+            <p class="paso-r__texto">Esto también es pérdida auditiva: la fatiga, la frustración y quedarse afuera de la conversación. No se ve, y casi nunca se cuenta.</p>
+          </div>
+          <div class="capa" data-paso="6" data-fondo="noche">
+            <p class="kicker">07 / 07 · El cuerpo</p>
+            <h2 class="paso-r__titulo">Leerlo no alcanza. <em>Hay que oírlo.</em></h2>
+            <p class="paso-r__texto">En la sala se apagan las luces y durante 17 minutos oís escenas de todos los días como las oye una persona con sordera o hipoacusia. Después se prenden las luces y conversamos.</p>
+          </div>
+        </div>
+
+        <!-- Columna derecha: la frase (02–05), el interior (06) y el audio (07) -->
+        <div class="escena__derecha">
+          <div class="capa-d paso-r__frase frase-caja fuera" data-pasos="0 1 2 3 4">
+            <span class="linea" aria-hidden="true"></span>
+            <p class="kicker">La misma frase</p>
+            <p class="frase frase--morph" data-frase data-estado="clara"></p>
+          </div>
+          <div class="capa-d" data-pasos="5">
+            <!-- Cilindro: el scroll hace girar las preguntas. Siempre se ven tres:
+                 la del centro entera y la anterior y la siguiente inclinadas y apagadas. -->
+            <div class="cilindro">
+              <ul class="cilindro__rueda">
+                <li>¿Pregunto de nuevo?</li>
+                <li>Ya pregunté dos veces.</li>
+                <li>Mejor sonrío y asiento.</li>
+                <li>¿De qué se están riendo?</li>
+                <li>¿Se habrán dado cuenta?</li>
+                <li>Qué cansancio.</li>
+              </ul>
+            </div>
+            <!-- Dibujo a mano alzada: el cuerpo se traza al entrar al 06 y la maraña
+                 de la cabeza se enreda más con cada pregunta del cilindro. -->
+            <svg class="dibujo" viewBox="0 0 260 380" aria-hidden="true">
+              <defs>
+                <filter id="temblor" x="-10%" y="-10%" width="120%" height="120%">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="1" result="ruido"/>
+                  <feDisplacementMap in="SourceGraphic" in2="ruido" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
+                </filter>
+              </defs>
+              <g class="dibujo__trazos" filter="url(#temblor)">
+                <path class="dibujo__maraña" pathLength="1"/>
+                <g class="dibujo__cuerpo">
+                  <path pathLength="1" style="--i:0" d="M112 152 C111 170 112 186 106 201"/>
+                  <path pathLength="1" style="--i:1" d="M150 151 C151 168 149 185 156 200"/>
+                  <path pathLength="1" style="--i:2" d="M97 205 C112 216 147 216 165 203"/>
+                  <path pathLength="1" style="--i:3" d="M106 201 C80 206 53 213 39 227 C25 241 21 262 19 290 C17 320 18 350 15 382"/>
+                  <path pathLength="1" style="--i:4" d="M156 200 C184 205 211 212 224 227 C238 243 241 264 243 292 C245 322 244 352 247 382"/>
+                  <path pathLength="1" style="--i:5" class="fino" d="M49 262 C53 300 50 338 55 382"/>
+                  <path pathLength="1" style="--i:6" class="fino" d="M212 262 C209 300 213 338 207 382"/>
+                  <path pathLength="1" style="--i:7" class="fino" d="M104 206 C84 211 60 218 46 232 C33 246 28 268 26 296"/>
+                  <path pathLength="1" style="--i:8" class="fino" d="M158 205 C181 210 205 217 218 232 C230 246 234 268 236 298"/>
+                  <path pathLength="1" style="--i:9" class="fino" d="M116 158 C118 172 122 184 118 196 M146 157 C143 170 140 183 145 195"/>
+                </g>
+              </g>
+            </svg>
+          </div>
+          <div class="capa-d" data-pasos="6">
+            <!-- Audio: todavía no existe el archivo. Cuando esté, poner la ruta en data-src. -->
+            <div class="audio" data-audio data-src="">
+              <button class="audio__play" aria-label="Escuchar">▶</button>
+              <div class="audio__info">
+                <strong>Hay que oírlo</strong>
+                <span data-audio-estado>Usá auriculares y buscá un lugar tranquilo.</span>
+              </div>
+            </div>
+            <div class="oirlo__acciones">
+              <button class="btn" data-luz="#escena">Apagar la luz</button>
+              <button class="btn btn--lleno" data-abrir-dialogo>Llevarla a mi espacio</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Indicador de pasos: una sola línea a mano alzada que baja y pega dos vueltitas.
+           Se va dibujando con el scroll hasta el paso actual (main.js). Mismo estilo
+           que el dibujo del 06; en el 06 toma su color. -->
+      <nav class="indicador" aria-label="Pasos del recorrido">
+        <svg class="guia-linea" viewBox="0 0 40 232" aria-hidden="true">
+          <filter id="temblor-guia" filterUnits="userSpaceOnUse" x="-6" y="-6" width="52" height="244">
+            <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="1" result="ruido"/>
+            <feDisplacementMap in="SourceGraphic" in2="ruido" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
+          </filter>
+          <g filter="url(#temblor-guia)">
+            <path class="guia-linea__base" d="M20 4 C22 16 18 30 20 44 C21 52 21 56 22 60 C25 68 32 66 31 58 C30 50 19 50 18 60 C17 70 21 76 20 82 C19 98 22 112 20 126 C19 138 21 148 20 158 C19 166 12 172 11 165 C10 157 21 156 21 168 C21 180 19 192 20 200 C21 210 19 220 20 228"/>
+            <path class="guia-linea__hecha" d="M20 4 C22 16 18 30 20 44 C21 52 21 56 22 60 C25 68 32 66 31 58 C30 50 19 50 18 60 C17 70 21 76 20 82 C19 98 22 112 20 126 C19 138 21 148 20 158 C19 166 12 172 11 165 C10 157 21 156 21 168 C21 180 19 192 20 200 C21 210 19 220 20 228"/>
+            <circle class="guia-linea__punta" r="2.4" cx="20" cy="4"/>
+          </g>
+        </svg>
+        <a href="#sonido" data-ir="0"><span>01</span></a>
+        <a href="#conductiva" data-ir="1"><span>02</span></a>
+        <a href="#neurosensorial" data-ir="2"><span>03</span></a>
+        <a href="#unilateral" data-ir="3"><span>04</span></a>
+        <a href="#bilateral" data-ir="4"><span>05</span></a>
+        <a href="#por-dentro" data-ir="5"><span>06</span></a>
+        <a href="#oirlo" data-ir="6"><span>07</span></a>
+      </nav>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== VOCES: post-its (original) ===================== -->
+<section class="seccion fondo-crema voces" id="voces">
+  <div class="contenedor">
+    <div class="cabecera">
+      <h2 class="titulo-seccion">Lo que pasó cuando <span class="resaltado">se prendieron las luces</span></h2>
+      <p class="bajada">La presentamos por primera vez en la Expo Hipoacusia. Esto escribieron después quienes la vivieron, oigan o no.</p>
+    </div>
+    <div class="voces__barra">
+      <button class="btn-luz" data-luz="#voces">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg>
+        <span>Apagar la luz</span>
+      </button>
+    </div>
+    <div class="postits">
+      <blockquote class="postit" style="--c:var(--verde-2);--r:-1deg;--rc:-3deg"><p>Lo que <strong>lloré al entender</strong> por lo que pasan y no nos damos cuenta.</p><footer>Visitante de la Expo</footer></blockquote>
+      <blockquote class="postit" style="--c:var(--violeta-2);--r:.8deg;--rc:1deg"><p>Es <strong>la primera vez que siento que tuvo voz</strong> todo lo que con palabras no puedo explicar de mi discapacidad.</p><footer>Persona con hipoacusia</footer></blockquote>
+      <blockquote class="postit" style="--c:var(--amarillo-2);--r:-.5deg;--rc:-2deg"><p>Ponerse en los zapatos de otra persona fue impactante. Es una experiencia que <strong>debería llevarse a los colegios</strong>.</p><footer>Visitante de la Expo</footer></blockquote>
+      <blockquote class="postit" style="--c:var(--rosa-2);--r:-.8deg;--rc:-3deg"><p>Nos hace compartir y <strong>entender mucho mejor</strong> a nuestro familiar.</p><footer>Familiar de una persona con hipoacusia</footer></blockquote>
+      <blockquote class="postit" style="--c:var(--verde-2);--r:.6deg;--rc:1deg"><p>Me vi reflejada y entendí cómo <strong>normalicé durante tantos años</strong> el gran esfuerzo que hago para poder escuchar y entender.</p><footer>Persona con hipoacusia</footer></blockquote>
+      <div class="postit postit--vacio" style="--r:-1deg">
+        <h3>¿La viviste?</h3>
+        <p>Dejá tu post-it en esta pared.</p>
+        <!-- Mantener el mismo link a la publicación de Instagram que usa la web actual -->
+        <a href="https://www.instagram.com/p/DfTHdzeoGbm/" target="_blank" rel="noopener">Escribir el mío →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FORMATO: el hilo y las fichas =====================
+     La escena queda fija mientras se scrollea (.formato__pista mide varias
+     pantallas). main.js dibuja el hilo punteado de izquierda a derecha y,
+     cuando llega a cada chinche, la ficha se despliega colgando de ella. -->
+<section class="fondo-crema formato" id="formato">
+  <div class="formato__pista">
+    <div class="formato__escena">
+      <div class="contenedor">
+        <h2 class="titulo-seccion">Una hora que cambia cómo nos escuchamos</h2>
+        <p class="bajada">17 minutos de experiencia y 40 de conversación. Llevamos la experiencia lista para proyectar y facilitamos el diálogo.</p>
+        <div class="formato__fila">
+          <svg class="hilo" aria-hidden="true">
+            <defs><clipPath id="hilo-recorte" clipPathUnits="userSpaceOnUse"><rect x="0" y="-200" width="0" height="2000"/></clipPath></defs>
+            <path class="hilo__trazo" clip-path="url(#hilo-recorte)"/>
+          </svg>
+          <div class="paso-col" style="--y:0px">
+            <span class="paso__chinche">01</span>
+            <div class="paso" style="--c:#F4C445;--r:.6deg">
+              <p class="kicker">17 min</p><h3>Oír</h3>
+              <p>Sala a oscuras, sonido estéreo. Cuatro escenas cotidianas oídas con cuatro pérdidas auditivas distintas.</p>
+            </div>
+          </div>
+          <div class="paso-col" style="--y:72px">
+            <span class="paso__chinche">02</span>
+            <div class="paso" style="--c:#7DCEA2;--r:-.8deg">
+              <p class="kicker">En pantalla</p><h3>Entender</h3>
+              <p>Después de cada escena se explica, de forma simple, qué pasó en el oído y por qué se oyó así.</p>
+            </div>
+          </div>
+          <div class="paso-col" style="--y:18px">
+            <span class="paso__chinche">03</span>
+            <div class="paso" style="--c:#EA8496;--r:1deg">
+              <p class="kicker">40 min</p><h3>Dialogar</h3>
+              <p>Qué nos generó, qué nos pasó por el cuerpo y por el corazón. Hablan quienes oyen y quienes no.</p>
+            </div>
+          </div>
+          <div class="paso-col" style="--y:80px">
+            <span class="paso__chinche">04</span>
+            <div class="paso" style="--c:#C595D9;--r:-1deg">
+              <p class="kicker">Al salir</p><h3>Hacer</h3>
+              <p>Cada grupo se lleva gestos concretos para que nadie quede afuera de la conversación.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ESPACIOS: rueda de íconos =====================
+     La escena queda fija mientras se scrollea. Los íconos están en una rueda
+     que gira de costado (rotateY); el del frente va en grande y debajo cambian
+     su título y su texto. main.js maneja el giro según el scroll. -->
+<section class="fondo-crema espacios" id="espacios">
+  <div class="espacios__pista">
+    <div class="espacios__escena">
+      <div class="contenedor espacios__contenido">
+        <div class="espacios__cabecera">
+          <h2 class="titulo-seccion">¿A dónde la llevamos?</h2>
+          <p class="bajada">A cualquier lugar donde haya personas dispuestas a escuchar distinto.</p>
+        </div>
+        <div class="rueda-iconos" aria-hidden="true">
+          <div class="rueda-iconos__giro">
+            <div class="icono-cara"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V3h9v19M15 9h4v13M3 22h18M9 7h2M9 11h2M9 15h2M9 19h2"/></svg></div>
+            <div class="icono-cara"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5zM6 12v5c3 3 9 3 12 0v-5M22 10v6"/></svg></div>
+            <div class="icono-cara"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22h18M5 18v-7M9.5 18v-7M14.5 18v-7M19 18v-7M12 2 3 7h18z"/></svg></div>
+            <div class="icono-cara"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16c3.3 0 6-3.1 6-7s-2.7-7-6-7-6 3.1-6 7 2.7 7 6 7zM12 16l-1 2h2zM12 18c0 2-2 2-2 4"/></svg></div>
+          </div>
+        </div>
+        <div class="espacios__textos">
+          <div class="espacio-texto">
+            <span class="espacio-texto__icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V3h9v19M15 9h4v13M3 22h18M9 7h2M9 11h2M9 15h2M9 19h2"/></svg></span>
+            <h3>Empresas</h3>
+            <p>Una actividad de inclusión lista para usar: una charla interna, una jornada de diversidad, un encuentro con clientes.</p>
+          </div>
+          <div class="espacio-texto">
+            <span class="espacio-texto__icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5zM6 12v5c3 3 9 3 12 0v-5M22 10v6"/></svg></span>
+            <h3>Escuelas y universidades</h3>
+            <p>Para que estudiantes y docentes entiendan cómo oye quien se sienta en el aula con sordera o hipoacusia.</p>
+          </div>
+          <div class="espacio-texto">
+            <span class="espacio-texto__icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22h18M5 18v-7M9.5 18v-7M14.5 18v-7M19 18v-7M12 2 3 7h18z"/></svg></span>
+            <h3>Gobierno e instituciones</h3>
+            <p>Para equipos que atienden al público, diseñan políticas o quieren abrir la conversación sobre discapacidades que no se ven.</p>
+          </div>
+          <div class="espacio-texto">
+            <span class="espacio-texto__icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16c3.3 0 6-3.1 6-7s-2.7-7-6-7-6 3.1-6 7 2.7 7 6 7zM12 16l-1 2h2zM12 18c0 2-2 2-2 4"/></svg></span>
+            <h3>Celebraciones y grupos</h3>
+            <p>Un cumpleaños o un encuentro distinto, para compartir con tu gente algo que cuesta explicar con palabras.</p>
+          </div>
+        </div>
+        <div class="espacios__puntos">
+          <button type="button" data-ir-espacio="0" aria-label="Empresas"></button>
+          <button type="button" data-ir-espacio="1" aria-label="Escuelas y universidades"></button>
+          <button type="button" data-ir-espacio="2" aria-label="Gobierno e instituciones"></button>
+          <button type="button" data-ir-espacio="3" aria-label="Celebraciones y grupos"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="contenedor espacios__pie">
+    <p class="kicker">Tres momentos del año que la piden</p>
+    <div class="fechas">
+      <div class="fecha"><strong>Marzo</strong><span>Mes de la audición</span><em class="fecha__faltan" data-cuenta="03-03" data-dia="3 de marzo, Día Mundial de la Audición"></em></div>
+      <div class="fecha"><strong>Septiembre</strong><span>Mes de la sordera</span><em class="fecha__faltan" data-cuenta="09-01" data-dia="1 de septiembre"></em></div>
+      <div class="fecha"><strong>Diciembre</strong><span>Mes de la discapacidad</span><em class="fecha__faltan" data-cuenta="12-03" data-dia="3 de diciembre, Día Internacional de las Personas con Discapacidad"></em></div>
+    </div>
+    <p class="beneficio">Toda función privada es a beneficio de Casacusia: sostiene los encuentros y el acompañamiento a personas con pérdida auditiva y sus familias.</p>
+  </div>
+</section>
+
+<!-- ===================== SALA (original) ===================== -->
+<section class="seccion fondo-noche" id="sala">
+  <!-- La sala + Preguntas frecuentes en una sola sección y en una sola
+       pantalla (en compu): arriba el título y las dos cifras; abajo tres
+       columnas: lo que pide la sala → lo que llevamos (+ aviso de sonido) →
+       el resto de las preguntas. Nada se repite. -->
+  <div class="contenedor">
+    <div class="sala__arriba">
+      <div class="cabecera">
+      <h2 class="titulo-seccion">Lo que necesita la sala</h2>
+      <p class="bajada">Oscuridad, pantalla y buen sonido. Todo lo demás lo lleva Casacusia.</p>
+    </div>
+
+    <div class="cifras">
+      <div class="cifra">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        <p class="cifra__numero">1 hora</p>
+        <p class="cifra__texto">en total: 17 minutos de experiencia a oscuras y 40 de conversación con las luces prendidas.</p>
+      </div>
+      <div class="cifra">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 4.5a3.2 3.2 0 0 1 0 6.3M18 14.3c1.8.8 3 2.6 3 4.7"/></svg>
+        <p class="cifra__numero">15 a 300</p>
+        <p class="cifra__texto">personas, según la sala. Lo importante es que todas estén dentro del alcance del sonido estéreo.</p>
+      </div>
+    </div>
+    </div>
+
+    <div class="sala__cuerpo">
+      <div class="sala__col">
+        <h3 class="sala__subtitulo">Lo que tiene que tener</h3>
+        <ul class="requisitos">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><p><strong>Que se pueda oscurecer.</strong> <span>Como un cine, un microcine o una sala audiovisual.</span></p></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg><p><strong>Pantalla o proyector.</strong> <span>De buen tamaño, para que los textos se lean desde el fondo.</span></p></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg><p><strong>Sonido estéreo.</strong> <span>Con buena acústica. Es el corazón de la experiencia.</span></p></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8.7 3A6 6 0 0 1 18 8c0 3 .5 5 1.5 6.5M17 17H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0M2 2l20 20"/></svg><p><strong>Silencio afuera.</strong> <span>Sin ruidos del exterior durante los 17 minutos.</span></p></li>
+        </ul>
+      </div>
+      <div class="sala__col sala__lateral">
+        <div class="llevamos">
+          <h3 class="sala__subtitulo">Lo que lleva Casacusia</h3>
+          <p>La experiencia lista para proyectar y la facilitación de la conversación.</p>
+        </div>
+        <div class="aviso">
+          <h3>¿Tu sala no tiene buen sonido?</h3>
+          <p>Anotate igual. Estamos buscando la forma de hacerlo posible y, cuando la encontremos, nos contactamos con vos.</p>
+          <button class="btn" data-elegir="avisarme">Anotarme</button>
+        </div>
+      </div>
+      <div class="sala__col sala__preguntas" id="preguntas">
+        <h3 class="sala__subtitulo">Otras preguntas</h3>
+        <div class="faq">
+          <details><summary>¿Es para personas sin pérdida auditiva?</summary><p>Sí. Está pensada para que quien oye entienda, con el cuerpo, cómo oye una persona con sordera o hipoacusia. Y muchas personas con pérdida auditiva la eligen para vivirla junto a su familia, sus amistades o su trabajo.</p></details>
+          <details><summary>¿Cuánto cuesta?</summary><p>Toda función privada es a beneficio de Casacusia. El valor depende del tipo de espacio (escuelas, empresas, gobierno e instituciones): contanos cuál es el tuyo en el formulario y te lo pasamos.</p></details>
+          <details><summary>¿La hacen fuera de Buenos Aires?</summary><p>Queremos que llegue a todo el país. Contanos tu ciudad en el formulario: así sabemos dónde hay ganas de vivirla y organizamos las funciones según la demanda.</p></details>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SÚMATE (original) ===================== -->
+<section class="seccion fondo-noche" id="sumate">
+  <div class="contenedor">
+    <div class="cabecera">
+      <h2 class="titulo-seccion">Vivila, llevala o hacela llegar</h2>
+      <p class="bajada">Elegí lo que querés hacer y dejanos tus datos.</p>
+    </div>
+  </div>
+  <!-- Tres fichas iguales, una por opción. Al pasar el mouse (o con el
+       teclado, o tocándola en el celular) los textos del frente se van y
+       aparecen los campos de esa opción. -->
+  <div class="fichas">
+    <article class="ficha" style="--c:var(--amarillo)" tabindex="0" data-intencion="llevarla" aria-label="Llevarla a mi espacio: Tengo una empresa, escuela, institución o sala en mente.">
+      <div class="ficha__giro">
+        <div class="ficha__cara ficha__frente">
+          <span class="ficha__numero">01</span>
+          <h3 class="ficha__titulo">Llevarla a mi espacio</h3>
+          <p class="ficha__texto">Tengo una empresa, escuela, institución o sala en mente.</p>
+          <span class="ficha__pista" aria-hidden="true">Pasá por acá para completar</span>
+        </div>
+        <form class="ficha__cara ficha__dorso" data-form>
+          <div class="trampa" aria-hidden="true"><label>Sitio web <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+          <input type="hidden" name="intencion" value="llevarla">
+          <h3 class="ficha__titulo ficha__titulo--chico">Llevarla a mi espacio</h3>
+        <label class="campo">Tu nombre<input name="nombre" autocomplete="name" required></label>
+        <label class="campo">Tu email<input name="email" type="email" autocomplete="email" required></label>
+        <label class="campo">Tu ciudad<input name="ciudad" autocomplete="address-level2" required></label>
+        <label class="campo">¿Qué tipo de espacio es?
+          <select name="espacio"><option value="">Elegí una opción</option><option>Empresa</option><option>Escuela privada</option><option>Escuela pública</option><option>Universidad</option><option>Gobierno o institución pública</option><option>Organización social</option><option>Celebración o grupo</option><option>Otro</option></select>
+        </label>
+        <label class="campo">Nombre de la organización<input name="organizacion" autocomplete="organization"></label>
+          <button class="btn btn--lleno" type="submit">Quiero coordinar una función</button>
+          <p class="form__ok" role="status">¡Gracias! Te escribimos pronto.</p>
+        </form>
+      </div>
+    </article>
+    <article class="ficha" style="--c:var(--verde)" tabindex="0" data-intencion="avisarme" aria-label="Avisarme cuando haya función: Quiero vivirla con alguien cuando llegue a mi ciudad.">
+      <div class="ficha__giro">
+        <div class="ficha__cara ficha__frente">
+          <span class="ficha__numero">02</span>
+          <h3 class="ficha__titulo">Avisarme cuando haya función</h3>
+          <p class="ficha__texto">Quiero vivirla con alguien cuando llegue a mi ciudad.</p>
+          <span class="ficha__pista" aria-hidden="true">Pasá por acá para completar</span>
+        </div>
+        <form class="ficha__cara ficha__dorso" data-form>
+          <div class="trampa" aria-hidden="true"><label>Sitio web <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+          <input type="hidden" name="intencion" value="avisarme">
+          <h3 class="ficha__titulo ficha__titulo--chico">Avisarme cuando haya función</h3>
+        <label class="campo">Tu nombre<input name="nombre" autocomplete="name" required></label>
+        <label class="campo">Tu email<input name="email" type="email" autocomplete="email" required></label>
+        <label class="campo">Tu ciudad<input name="ciudad" autocomplete="address-level2" required></label>
+        <label class="campo">¿Cuál es tu vínculo con la hipoacusia? (opcional)
+          <select name="vinculo"><option value="">Elegí una opción</option><option>Tengo sordera, hipoacusia o pérdida auditiva</option><option>Alguien de mi familia o cercano</option><option>Trabajo en salud o educación</option><option>Ninguno, me interesa el tema</option><option>Prefiero no decirlo</option></select>
+        </label>
+          <button class="btn btn--lleno" type="submit">Avisame</button>
+          <p class="form__ok" role="status">¡Gracias! Te escribimos pronto.</p>
+        </form>
+      </div>
+    </article>
+    <article class="ficha" style="--c:var(--rosa)" tabindex="0" data-intencion="presentarla" aria-label="Presentarla en mi trabajo: Quiero que llegue a Personas, Diversidad o Sustentabilidad de mi organización.">
+      <div class="ficha__giro">
+        <div class="ficha__cara ficha__frente">
+          <span class="ficha__numero">03</span>
+          <h3 class="ficha__titulo">Presentarla en mi trabajo</h3>
+          <p class="ficha__texto">Quiero que llegue a Personas, Diversidad o Sustentabilidad de mi organización.</p>
+          <span class="ficha__pista" aria-hidden="true">Pasá por acá para completar</span>
+        </div>
+        <form class="ficha__cara ficha__dorso" data-form>
+          <div class="trampa" aria-hidden="true"><label>Sitio web <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+          <input type="hidden" name="intencion" value="presentarla">
+          <h3 class="ficha__titulo ficha__titulo--chico">Presentarla en mi trabajo</h3>
+        <label class="campo">Tu nombre<input name="nombre" autocomplete="name" required></label>
+        <label class="campo">Tu email<input name="email" type="email" autocomplete="email" required></label>
+        <label class="campo">Tu ciudad<input name="ciudad" autocomplete="address-level2" required></label>
+        <label class="campo">Nombre de la organización<input name="organizacion" autocomplete="organization"></label>
+          <button class="btn btn--lleno" type="submit">Quiero presentarla</button>
+          <p class="form__ok" role="status">¡Gracias! Te escribimos pronto.</p>
+        </form>
+      </div>
+    </article>
+  </div>
+  <div class="contenedor">
+    <p class="form__legal fichas__legal">Usamos tus datos solo para contactarte por esta experiencia.</p>
+  </div>
+</section>
+
+<!-- ===================== QUIÉNES SOMOS (reemplaza "Quién facilita") =====================
+     Bios de Valentino y Beltrán: PROVISORIAS (data-provisorio). -->
+<section class="seccion fondo-crema equipo" id="equipo">
+  <div class="contenedor">
+    <div class="cabecera">
+      <p class="kicker">Quiénes somos</p>
+      <h2 class="titulo-seccion" style="margin-top:14px">Detrás de <span class="resaltado">la experiencia</span></h2>
+    </div>
+    <div class="equipo__grilla">
+      <article class="persona">
+        <figure class="foto"><img src="/experiencia-inmersiva/media/lucas-facilita.jpg" alt="Lucas Adlerstein hablando con un micrófono en un escenario" width="329" height="379"></figure>
+        <h3>Lucas Adlerstein</h3>
+        <p class="rol">Fundador de Casacusia · Host de la experiencia</p>
+        <p>A los 15 años perdió por completo la audición de un oído y a los 19, la mitad del otro. A los 20, con la tecnología, recuperó el sonido y empezó a contar lo que le pasaba. De esa historia nació la Fundación Casacusia.</p>
+        <p>En la función es quien entra a la sala con tu equipo: presenta la experiencia, facilita la conversación de después y responde, en primera persona, lo que no se puede explicar con palabras.</p>
+      </article>
+      <article class="persona">
+        <figure class="foto" style="--r:2.5deg"><img src="/experiencia-inmersiva/media/valentino.jpg" alt="Retrato de Valentino Fama Marinelli sobre fondo rojo" width="600" height="691" loading="lazy"></figure>
+        <h3>Valentino Fama Marinelli</h3>
+        <p class="rol">Cocreador de la experiencia</p>
+        <p data-provisorio="bio de Valentino">Creó la experiencia junto a Beltrán: las escenas, el guion y la manera de contar cómo se oye. Además, diseña el sonido y la música.</p>
+      </article>
+      <article class="persona">
+        <figure class="foto" style="--r:-2deg"><img src="/experiencia-inmersiva/media/beltran.jpg" alt="Retrato de Beltrán Bunge sonriendo" width="370" height="426" loading="lazy"></figure>
+        <h3>Beltrán Bunge</h3>
+        <p class="rol">Cocreador de la experiencia</p>
+        <p data-provisorio="bio de Beltrán">Creó la experiencia junto a Valentino: las escenas, el guion y la manera de contar cómo se oye. Además, se ocupa del diseño y lo visual.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CIERRE (original) ===================== -->
+<section class="seccion fondo-noche cierre">
+  <div class="contenedor">
+    <h2>Después de oír así, no escuchás igual.</h2>
+    <button class="btn btn--lleno" data-abrir-dialogo>Llevarla a mi espacio</button>
+    <footer class="pie">
+      <span>Una experiencia de Casacusia, creada por Valentino Fama y Beltrán Bunge.</span>
+      <span>Una iniciativa de <strong>Fundación Casacusia</strong></span>
+    </footer>
+  </div>
+</section>
+
+</main>
+
+<!-- ===================== DIÁLOGO (original: el formulario de "Vivila, llevala…") ===================== -->
+<dialog class="dialogo" id="dialogo">
+  <button class="cerrar" aria-label="Cerrar" data-cerrar>×</button>
+  <div class="dialogo__cuerpo" data-dialogo-cuerpo></div>
+</dialog>
+
+<script src="/experiencia-inmersiva/main.js?v=1"></script>
+<script src="/experiencia-inmersiva/mano-alzada.js?v=1"></script>
+<script src="/experiencia-inmersiva/cuenta-regresiva.js?v=1" defer></script>
+<script src="/experiencia-inmersiva/estela.js?v=1"></script>
+</body>
+</html>
