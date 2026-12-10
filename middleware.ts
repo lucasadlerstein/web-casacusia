@@ -39,8 +39,28 @@ const intlMiddleware = createMiddleware(routing);
  */
 const LEGACY_GONE = /^\/(campaigns|campaign_category|cmsms_profiles)(\/|$)/;
 
+/**
+ * La landing de la experiencia inmersiva es un sitio estático
+ * (public/experiencia-inmersiva/), solo en español. Se sirve en
+ * /experiencia-inmersiva sin pasar por next-intl ni por la redirección por
+ * país; con prefijo de idioma, vuelve a la dirección sin prefijo.
+ * Las subpáginas (/empresas, /pruebas) siguen siendo de Next.
+ */
+const EXPERIENCIA = /^\/(?:(es|en)\/)?experiencia-inmersiva\/?$/;
+
 export default function middleware(req: NextRequest) {
   const path = req.nextUrl.pathname;
+
+  const experiencia = EXPERIENCIA.exec(path);
+  if (experiencia) {
+    const url = req.nextUrl.clone();
+    if (experiencia[1]) {
+      url.pathname = "/experiencia-inmersiva";
+      return NextResponse.redirect(url);
+    }
+    url.pathname = "/experiencia-inmersiva/index.html";
+    return NextResponse.rewrite(url);
+  }
 
   if (LEGACY_GONE.test(path)) {
     return new NextResponse("Gone", { status: 410 });
