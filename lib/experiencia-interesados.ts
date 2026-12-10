@@ -114,7 +114,9 @@ export async function avisarEquipo(data: Interesado): Promise<void> {
     ...(data.vinculo ? [`Vínculo con la hipoacusia: ${data.vinculo}`] : []),
     ...(data.motivo ? ["", "Por qué le interesa:", data.motivo] : []),
     "",
-    "Todas las anotaciones están en Supabase, tabla experiencia_interesados."
+    SUPABASE_URL && SUPABASE_SERVICE_KEY
+      ? "Todas las anotaciones están en Supabase, tabla experiencia_interesados."
+      : "ATENCIÓN: esta respuesta NO quedó guardada en la base de datos (faltan SUPABASE_URL y SUPABASE_SERVICE_ROLE_KEY en Vercel). Guardá este mail."
   ].join("\n");
   try {
     const res = await fetch(RESEND_ENDPOINT, {
