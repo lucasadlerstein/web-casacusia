@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ver la versión 1 · ¿Cómo oye quien no oye? · Casacusia</title>
+  <!-- Página privada: no se indexa ni se sigue. También va por cabecera
+       (X-Robots-Tag en middleware.ts y next.config.mjs) y está fuera del sitemap. -->
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="googlebot" content="noindex, nofollow">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="/apple-icon.png">
+  <link rel="canonical" href="https://casacusia.org/experiencia-inmersiva/ver-v1">
+  <!-- Formularios: misma dirección que la landing (POST con JSON).
+       La atiende app/api/experiencia/route.ts. -->
+  <meta name="casacusia-form-endpoint" content="/api/experiencia">
+  <!-- La clave se valida en el servidor: app/api/experiencia/ver-v1/route.ts.
+       Ni la clave ni el link del video están en esta página ni en su JS. -->
+  <meta name="casacusia-clave-endpoint" content="/api/experiencia/ver-v1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fuzzy+Bubbles:wght@400;700&family=Inter:wght@400;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/experiencia-inmersiva/styles.css?v=2">
+  <link rel="stylesheet" href="/experiencia-inmersiva/ver-v1.css?v=1">
+</head>
+<body>
+
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header class="nav">
+  <div class="contenedor">
+    <a class="logo" href="/experiencia-inmersiva" aria-label="Casacusia · Experiencia inmersiva">
+      <img class="iso" src="/experiencia-inmersiva/media/isotipo-color.png" alt="">
+      <img class="letras-logo" src="/experiencia-inmersiva/media/letras-blanco.png" alt="CASACUSIA">
+    </a>
+    <a class="btn nav__volver" href="/experiencia-inmersiva">← Volver a la experiencia</a>
+  </div>
+</header>
+
+<main id="contenido">
+
+<!-- ===================== PORTADA ===================== -->
+<section class="seccion fondo-noche v1-portada">
+  <div class="contenedor">
+    <p class="kicker">Versión 1 · Acceso con clave</p>
+    <h1 class="v1-portada__titulo">¿Cómo oye quien no oye?</h1>
+    <p class="bajada">La primera versión de la experiencia inmersiva de Casacusia sobre la sordera y la hipoacusia. Para verla sola, con auriculares y a oscuras.</p>
+  </div>
+</section>
+
+<!-- ===================== QUÉ ES ESTO ===================== -->
+<section class="seccion fondo-crema v1-datos">
+  <div class="contenedor">
+    <div class="cifras">
+      <div class="cifra">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        <p class="cifra__numero">22 minutos</p>
+        <p class="cifra__texto">dura en total. La experiencia inmersiva empieza a partir del minuto 5: los primeros son una entrada en calor, auditiva y sensorial.</p>
+      </div>
+      <div class="cifra">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10M6 20v-4M18 20V4"/></svg>
+        <p class="cifra__numero">Versión 1</p>
+        <p class="cifra__texto">está más apuntada a un público joven. La versión nueva tiene otro lenguaje, es apta para todo público y sus escenas varían para distintas edades.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ANTES DE EMPEZAR ===================== -->
+<section class="seccion fondo-noche v1-antes" id="antes">
+  <div class="contenedor">
+    <div class="cabecera">
+      <h2 class="titulo-seccion">Antes de <span class="resaltado">darle play</span></h2>
+      <p class="bajada">Esto no se mira de paso. Si ahora no están estas cuatro cosas, mejor dejala para otro momento.</p>
+    </div>
+    <div class="v1-antes__cuerpo">
+      <ul class="requisitos">
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          <p><strong>Media hora de tranquilidad, al menos.</strong> <span>Sin interrupciones. Y dejala para cuando realmente tengas ganas de verla: no es lo mismo.</span></p>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
+          <p><strong>Sonido estéreo de muy buena calidad.</strong> <span>O auriculares buenos, idealmente de copa. El sonido es el corazón de la experiencia: con el parlante del celular se pierde.</span></p>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <p><strong>Apagá las luces y oscurecé la sala.</strong> <span>Cuanto más oscuro, mejor.</span></p>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+          <p><strong>Cuando empieza la primera escena, abrí los ojos.</strong> <span>El audio no lo dice, pero a partir de ahí hay cosas para ver.</span></p>
+        </li>
+      </ul>
+      <aside class="aviso v1-aviso">
+        <h3>Por favor, no la compartas</h3>
+        <p>Todavía la estamos mejorando, y necesita salas especiales para disfrutarla como corresponde. Te la pasamos a vos para que la veas, no para que circule.</p>
+        <p>Si querés decirnos algo, escribinos a <a href="mailto:lucas@casacusia.org">lucas@casacusia.org</a>. Nos sirve todo: lo que te pasó, lo que no se entendió, lo que cambiarías.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== LA CLAVE ===================== -->
+<section class="seccion fondo-crema v1-puerta" id="puerta">
+  <div class="contenedor v1-puerta__contenedor">
+    <div class="cabecera">
+      <h2 class="titulo-seccion">Poné tu clave</h2>
+      <p class="bajada">La que te pasamos junto con este link. No distingue mayúsculas de minúsculas.</p>
+    </div>
+
+    <form class="v1-clave" data-clave-form novalidate>
+      <div class="trampa" aria-hidden="true"><label>Sitio web <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <label class="campo" for="clave">Clave
+        <input id="clave" name="clave" type="text" inputmode="text"
+               autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"
+               enterkeyhint="go" required aria-describedby="clave-estado">
+      </label>
+      <button class="btn btn--lleno" type="submit">Entrar</button>
+      <p class="v1-clave__error" id="clave-estado" role="alert" data-clave-error hidden></p>
+    </form>
+
+    <!-- Aparece solo cuando el servidor confirma la clave. El link lo trae
+         esa respuesta: no está en el HTML ni en el JS. -->
+    <div class="v1-listo" data-clave-ok hidden>
+      <p class="kicker">Clave correcta</p>
+      <h3 class="v1-listo__titulo">Ya está. Acordate: auriculares, luces apagadas.</h3>
+      <a class="btn btn--lleno v1-listo__btn" data-clave-video href="#" target="_blank" rel="noopener">Ver la versión 1 →</a>
+      <p class="form__legal">Se abre en Google Drive, en una pestaña nueva.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SIN CLAVE ===================== -->
+<section class="seccion fondo-noche v1-pedido" id="pedir">
+  <div class="contenedor v1-pedido__contenedor">
+    <div class="cabecera">
+      <h2 class="titulo-seccion">¿No tenés clave?</h2>
+      <p class="bajada">Dejanos tu nombre y tu mail y te escribimos. La vamos compartiendo de a poco, mientras la seguimos trabajando.</p>
+    </div>
+    <form class="v1-pedir" data-form>
+      <div class="trampa" aria-hidden="true"><label>Sitio web <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <input type="hidden" name="intencion" value="pedir-clave">
+      <label class="campo" for="pedir-nombre">Tu nombre
+        <input id="pedir-nombre" name="nombre" autocomplete="name" required>
+      </label>
+      <label class="campo" for="pedir-email">Tu email
+        <input id="pedir-email" name="email" type="email" inputmode="email" autocomplete="email" required>
+      </label>
+      <button class="btn btn--lleno" type="submit">Pedir la clave</button>
+      <p class="form__ok" role="status" tabindex="-1">¡Gracias! Te escribimos a ese mail.</p>
+      <p class="form__legal">Usamos tus datos solo para contactarte por esta experiencia.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ===================== CIERRE ===================== -->
+<section class="seccion fondo-crema cierre v1-cierre">
+  <div class="contenedor">
+    <h2>Después de oír así, no escuchás igual.</h2>
+    <a class="btn" href="/experiencia-inmersiva">Conocer la experiencia completa</a>
+    <footer class="pie">
+      <span>Una experiencia de Casacusia, creada por Valentino Fama y Beltrán Bunge.</span>
+      <span>Una iniciativa de <strong>Fundación Casacusia</strong></span>
+    </footer>
+  </div>
+</section>
+
+</main>
+
+<script src="/experiencia-inmersiva/ver-v1.js?v=1" defer></script>
+</body>
+</html>

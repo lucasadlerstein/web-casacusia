@@ -1,0 +1,109 @@
+/* =========================================================
+   Casacusia · Experiencia inmersiva · Ver la versión 1
+   Solo lo propio de esta página: el resto sale de styles.css.
+   ========================================================= */
+
+/* Salto al contenido: invisible hasta que llega el foco con el teclado. */
+.saltar {
+  position: fixed; top: 8px; left: 8px; z-index: 100;
+  transform: translateY(-200%);
+  padding: 12px 18px; border-radius: var(--esquina);
+  background: var(--crema); color: var(--noche);
+  font-family: var(--titulo); font-weight: 700; font-size: 15px; text-decoration: none;
+  transition: transform .18s;
+}
+.saltar:focus-visible { transform: translateY(0); }
+
+/* [hidden] del navegador pierde contra cualquier regla de autor con display
+   (acá .v1-clave usa grid): lo reponemos para los bloques que se muestran y
+   se esconden desde ver-v1.js. */
+[hidden] { display: none !important; }
+
+.nav__volver { margin-left: auto; }
+@media (max-width: 480px) {
+  /* Mismo aspecto que el nav de la landing, con el área táctil mínima. */
+  .nav__volver { padding: 8px 14px; font-size: 13px; min-height: 44px; }
+}
+
+/* Un solo foco visible para toda la página. */
+:where(a, button, input, summary):focus-visible {
+  outline: 2px solid var(--amarillo-2);
+  outline-offset: 3px;
+}
+
+/* ---------- Portada ---------- */
+.v1-portada { padding-top: calc(var(--nav-alto) + clamp(64px, 10vw, 120px)); }
+.v1-portada__titulo { font-size: clamp(40px, 6.4vw, 84px); max-width: 12ch; margin-top: 18px; }
+.v1-portada .bajada { max-width: 46ch; }
+
+/* ---------- Datos (22 minutos / versión 1) ---------- */
+/* .cifra viene de styles.css pensada sobre fondo oscuro: acá va sobre crema. */
+.v1-datos .cifra { border-top-color: rgba(20, 54, 66, .3); }
+.v1-datos .cifra svg { color: var(--verde-texto); }
+@media (max-width: 720px) { .v1-datos .cifras { grid-template-columns: 1fr; } }
+
+/* ---------- Antes de empezar ---------- */
+.v1-antes__cuerpo {
+  display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 56px); align-items: start;
+}
+@media (max-width: 900px) { .v1-antes__cuerpo { grid-template-columns: 1fr; } }
+.v1-aviso h3 { color: var(--amarillo-2); }
+.v1-aviso p + p { margin-top: 14px; }
+.v1-aviso p:last-child { margin-bottom: 0; }
+.v1-aviso a { color: var(--amarillo-2); }
+
+/* ---------- La clave ---------- */
+.v1-puerta__contenedor { max-width: 640px; margin-inline: auto; }
+.v1-puerta .cabecera { margin-bottom: 32px; }
+.v1-puerta .titulo-seccion { max-width: none; }
+
+.v1-clave { display: grid; gap: 18px; justify-items: stretch; }
+.v1-clave .btn { justify-self: start; }
+/* Sobre crema los campos de styles.css quedarían negros sobre negro. */
+.v1-puerta .campo input {
+  color: var(--petroleo);
+  background: #fff;
+  border-color: rgba(20, 54, 66, .3);
+}
+.v1-puerta .campo input:focus { border-color: var(--petroleo); }
+/* Mismo patrón que .form__ok: color de marca de fondo y tinta oscura encima,
+   que es lo que da contraste suficiente (AA) para texto chico. */
+.v1-clave__error {
+  margin: 0; padding: 12px 16px; border-radius: var(--esquina);
+  background: var(--rosa-2); color: var(--noche); font-weight: 600; font-size: 15px;
+}
+.v1-clave[aria-busy="true"] { opacity: .7; }
+
+.v1-listo {
+  margin-top: 8px; padding: clamp(24px, 4vw, 36px);
+  border-radius: var(--esquina);
+  background: var(--petroleo); color: var(--crema);
+}
+.v1-listo__titulo { font-size: clamp(22px, 2.6vw, 30px); margin: 12px 0 24px; max-width: 24ch; }
+.v1-listo__btn { font-size: 16px; padding: 14px 24px; }
+.v1-listo .form__legal { margin-top: 16px; }
+
+/* ---------- Pedido de clave ---------- */
+.v1-pedido__contenedor { max-width: 640px; margin-inline: auto; }
+.v1-pedido .titulo-seccion { max-width: none; }
+.v1-pedir { display: grid; gap: 18px; }
+.v1-pedir .btn { justify-self: start; }
+.v1-pedir.enviado .form__ok { display: block; }
+.v1-pedir.enviado .campo,
+.v1-pedir.enviado button[type="submit"] { display: none; }
+
+/* ---------- Cierre ---------- */
+.v1-cierre .pie { border-top-color: rgba(20, 54, 66, .2); }
+.v1-cierre .btn { margin-top: 36px; }
+
+/* .btn de styles.css está pensado sobre fondo oscuro: el borde es crema y el
+   relleno también, así que sobre .fondo-crema los dos desaparecen. Acá hay
+   botones sobre crema, así que se invierten. */
+.fondo-crema .btn:not(.btn--lleno) { border-color: rgba(20, 54, 66, .35); }
+.fondo-crema .btn:not(.btn--lleno):hover { border-color: currentColor; }
+.fondo-crema .btn--lleno { background: var(--petroleo); border-color: var(--petroleo); color: var(--crema); }
+.fondo-crema .btn--lleno:hover { background: var(--noche); border-color: var(--noche); }
+/* Dentro del panel oscuro de "clave correcta" vuelve a ser el botón claro. */
+.v1-listo .btn--lleno { background: var(--crema); border-color: var(--crema); color: var(--noche); }
+.v1-listo .btn--lleno:hover { background: #fff; border-color: #fff; }

@@ -48,8 +48,29 @@ const LEGACY_GONE = /^\/(campaigns|campaign_category|cmsms_profiles)(\/|$)/;
  */
 const EXPERIENCIA = /^\/(?:(es|en)\/)?experiencia-inmersiva\/?$/;
 
+/**
+ * /experiencia-inmersiva/ver-v1: la versión 1 del video, detrás de clave.
+ * También es HTML suelto (public/experiencia-inmersiva/ver-v1.html) y también
+ * solo en español. Es privada: se sirve con noindex y queda fuera del sitemap.
+ * La clave la valida el servidor en /api/experiencia/ver-v1; acá no hay nada
+ * secreto.
+ */
+const VER_V1 = /^\/(?:(es|en)\/)?experiencia-inmersiva\/ver-v1\/?$/;
+const SIN_BUSCADORES = "noindex, nofollow, noarchive, nosnippet";
+
 export default function middleware(req: NextRequest) {
   const path = req.nextUrl.pathname;
+
+  const verV1 = VER_V1.exec(path);
+  if (verV1) {
+    const url = req.nextUrl.clone();
+    if (verV1[1]) {
+      url.pathname = "/experiencia-inmersiva/ver-v1";
+      return NextResponse.redirect(url);
+    }
+    url.pathname = "/experiencia-inmersiva/ver-v1.html";
+    return NextResponse.rewrite(url, { headers: { "X-Robots-Tag": SIN_BUSCADORES } });
+  }
 
   const experiencia = EXPERIENCIA.exec(path);
   if (experiencia) {

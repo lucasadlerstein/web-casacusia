@@ -73,7 +73,20 @@ const nextConfig = {
       { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
       { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), interest-cohort=()" }
     ];
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      // La versión 1 de la experiencia es privada: fuera de buscadores y de
+      // cualquier caché compartida. El middleware pone la misma cabecera en
+      // /experiencia-inmersiva/ver-v1; esto cubre el archivo directo, que no
+      // pasa por el middleware (su matcher excluye las rutas con punto).
+      {
+        source: "/experiencia-inmersiva/ver-v1.html",
+        headers: [
+          { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive, nosnippet" },
+          { key: "Cache-Control", value: "private, no-store" }
+        ]
+      }
+    ];
   }
 };
 
