@@ -9,10 +9,15 @@ export type Modo = "llevar" | "avisar" | "presentar";
 
 export type Interesado = {
   modo: Modo;
+  /** Título del aviso por mail. Si no viene se usa el del modo. */
+  etiqueta?: string;
+  /** Qué página originó la anotación. Si no viene, la columna usa su default. */
+  source?: string;
   nombre: string;
   apellido?: string;
   email: string;
-  ciudad: string;
+  /** Algunos pedidos (p. ej. la clave de la versión 1) no la piden. */
+  ciudad?: string;
   pais?: string;
   tipoEspacio?: string;
   organizacion?: string;
@@ -56,7 +61,7 @@ export async function guardar(data: Interesado): Promise<boolean> {
     console.info("[experiencia] anotación (sin DB configurada)", {
       modo: data.modo,
       email: data.email.replace(/(.{2}).+(@.+)/, "$1***$2"),
-      ciudad: data.ciudad
+      ciudad: data.ciudad ?? "(no la pidió)"
     });
     return true;
   }
@@ -74,14 +79,16 @@ export async function guardar(data: Interesado): Promise<boolean> {
         nombre: data.nombre,
         apellido: data.apellido || null,
         email: data.email.toLowerCase(),
-        ciudad: data.ciudad,
+        // La columna es NOT NULL y hay formularios que no piden la ciudad.
+        ciudad: data.ciudad?.trim() || "(no la pidió)",
         pais: data.pais || null,
         tipo_espacio: data.tipoEspacio || null,
         organizacion: data.organizacion || null,
         email_destino: data.emailDestino ? data.emailDestino.toLowerCase() : null,
         vinculo: data.vinculo || null,
         motivo: data.motivo || null,
-        locale: data.locale ?? null
+        locale: data.locale ?? null,
+        ...(data.source ? { source: data.source } : {})
       })
     });
     if (!res.ok) {
@@ -103,12 +110,13 @@ export async function avisarEquipo(data: Interesado): Promise<void> {
     return;
   }
   const dato = (valor: string | undefined) => valor || "(no lo dejó)";
+  const titulo = data.etiqueta ?? MODO_LABEL[data.modo];
   const text = [
-    `${MODO_LABEL[data.modo]} — Experiencia inmersiva «¿Cómo oye quien no oye?»`,
+    `${titulo} — Experiencia inmersiva «¿Cómo oye quien no oye?»`,
     "",
     `Nombre: ${data.nombre} ${data.apellido ?? ""}`.trim(),
     `Email: ${data.email}`,
-    `Ciudad: ${data.ciudad}${data.pais ? `, ${data.pais}` : ""}`,
+    ...(data.ciudad ? [`Ciudad: ${data.ciudad}${data.pais ? `, ${data.pais}` : ""}`] : []),
     ...(data.tipoEspacio ? [`Tipo de espacio: ${data.tipoEspacio}`] : []),
     `Organización: ${dato(data.organizacion)}`,
     ...(data.vinculo ? [`Vínculo con la hipoacusia: ${data.vinculo}`] : []),
@@ -126,7 +134,7 @@ export async function avisarEquipo(data: Interesado): Promise<void> {
         from: FROM_EMAIL,
         to: [NOTIFY_TO],
         reply_to: data.email,
-        subject: `[Experiencia inmersiva] ${MODO_LABEL[data.modo]}: ${data.nombre} ${data.apellido ?? ""} (${data.ciudad})`,
+        subject: `[Experiencia inmersiva] ${titulo}: ${data.nombre} ${data.apellido ?? ""}${data.ciudad ? ` (${data.ciudad})` : ""}`,
         text
       })
     });

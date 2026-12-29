@@ -14,17 +14,28 @@ import { avisarEquipo, guardar, limitador, type Modo } from "@/lib/experiencia-i
  * campo trampa, tiempo de llenado, validación del mail y límite por IP.
  *
  * Cada ficha manda un JSON con `intencion` y sus campos (ver main.js).
+ *
+ * `pedir-clave` viene de /experiencia-inmersiva/ver-v1: ahí solo se piden
+ * nombre y mail, así que la ciudad no es obligatoria.
  */
 
-const MODOS: Record<string, Modo> = { llevarla: "llevar", avisarme: "avisar", presentarla: "presentar" };
+const MODOS: Record<string, Modo> = {
+  llevarla: "llevar",
+  avisarme: "avisar",
+  presentarla: "presentar",
+  "pedir-clave": "avisar"
+};
+
+/** Intenciones que sí piden la ciudad en el formulario. */
+const PIDEN_CIUDAD = new Set(["llevarla", "avisarme", "presentarla"]);
 
 const opcional = (max: number) => z.string().trim().max(max).optional().or(z.literal(""));
 
 const schema = z.object({
-  intencion: z.enum(["llevarla", "avisarme", "presentarla"]),
+  intencion: z.enum(["llevarla", "avisarme", "presentarla", "pedir-clave"]),
   nombre: z.string().trim().min(1).max(120),
   email: z.string().trim().email().max(200),
-  ciudad: z.string().trim().min(1).max(120),
+  ciudad: opcional(120),
   espacio: opcional(80),
   organizacion: opcional(160),
   vinculo: opcional(120),
@@ -32,6 +43,8 @@ const schema = z.object({
   elapsed: z.number().optional(),
   /** Campo trampa, invisible para personas. */
   website: z.string().optional()
+}).refine(d => !PIDEN_CIUDAD.has(d.intencion) || (d.ciudad ?? "").length > 0, {
+  path: ["ciudad"]
 });
 
 const envios = limitador(5);
@@ -63,14 +76,18 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "undeliverable_email" }, { status: 422 });
   }
 
+  const pideClave = d.intencion === "pedir-clave";
   const interesado = {
     modo: MODOS[d.intencion] ?? "avisar",
+    etiqueta: pideClave ? "Pide la clave de la versión 1" : undefined,
+    source: pideClave ? "web-experiencia-inmersiva-ver-v1" : undefined,
     nombre: d.nombre,
     email: d.email,
-    ciudad: d.ciudad,
+    ciudad: d.ciudad || undefined,
     tipoEspacio: d.espacio || undefined,
     organizacion: d.organizacion || undefined,
     vinculo: d.vinculo || undefined,
+    motivo: pideClave ? "Pidió la clave para ver la versión 1 desde /experiencia-inmersiva/ver-v1." : undefined,
     locale: "es"
   };
   if (!(await guardar(interesado))) return NextResponse.json({ error: "storage_error" }, { status: 500 });
