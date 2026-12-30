@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { ArrowRight, Users, MonitorSmartphone, HeartHandshake, Mic, Bot, BookOpen, MessageCircle } from "lucide-react";
+import { ArrowRight, Users, MonitorSmartphone, HeartHandshake, Mic, Bot, BookOpen, MessageCircle, Headphones } from "lucide-react";
 
 import { Section } from "@/components/ui/Section";
 import { Link } from "@/lib/i18n/navigation";
@@ -12,6 +12,11 @@ const programAssets: Record<string, { photo: string; icon: React.ReactNode; colo
     photo: "/alapar/momento-abrazo.jpg",
     icon: <HeartHandshake size={24} aria-hidden />,
     color: "from-alapar-cereza/80 to-alapar-cereza-deep/90"
+  },
+  "experiencia-inmersiva": {
+    photo: "/experiencia/lucas-facilita.jpg",
+    icon: <Headphones size={24} aria-hidden />,
+    color: "from-violeta/80 to-violeta-dark/90"
   },
   "encuentros": {
     photo: "/fotos/propuestas/Casacusia_GZ-21.jpg",

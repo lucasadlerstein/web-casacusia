@@ -26,6 +26,7 @@ export async function generateMetadata({
 
 const programaAssets: Record<string, { foto?: string; youtubeId?: string; tono: "verde" | "violeta" | "rosa" | "amarillo" | "teal" | "alapar" }> = {
   "alapar":               { foto: "/alapar/momento-abrazo.jpg",                 tono: "alapar" },
+  "experiencia-inmersiva": { foto: "/experiencia/lucas-facilita.jpg",            tono: "violeta" },
   "encuentros":           { foto: "/fotos/propuestas/Casacusia_GZ-21.jpg",       tono: "verde" },
   "encuentros-virtuales": { foto: "/fotos-nuevas/eventos/captura-de-pantalla-2025-12-26-a-las-123513-p-m.jpg", tono: "violeta" },
   "red-padres-madres":    { youtubeId: "QQSehCQct20",                           tono: "rosa" },

@@ -4,81 +4,137 @@
     "titulo": "A la Par",
     "subtitulo": "Acompañamiento entre pares",
     "resumen": "Quien transita la hipoacusia hace mucho, acompaña a quien recién empieza. Un programa gratuito de acompañamiento 1 a 1 entre personas con hipoacusia y sus familias. Estamos formando a los primeros Pares.",
-    "categorias": ["comunidad"],
-    "cta": { "label": "Conocer A la Par", "href": "/alapar" },
+    "categorias": [
+      "comunidad"
+    ],
+    "cta": {
+      "label": "Conocer A la Par",
+      "href": "/alapar"
+    },
     "destacado": true,
     "landing": "/alapar",
     "nuevo": true,
     "orden": 0
   },
   {
+    "slug": "experiencia-inmersiva",
+    "titulo": "Experiencia Inmersiva",
+    "subtitulo": "¿Cómo oye quien no oye?",
+    "resumen": "Una experiencia sonora a oscuras que hace vivir en el cuerpo lo que es perder la audición. La llevamos a salas, empresas y espacios culturales.",
+    "categorias": [
+      "sociedad"
+    ],
+    "cta": {
+      "label": "Conocer la experiencia",
+      "href": "/experiencia-inmersiva"
+    },
+    "destacado": true,
+    "landing": "/experiencia-inmersiva",
+    "orden": 1
+  },
+  {
     "slug": "encuentros",
     "titulo": "Encuentros presenciales",
     "subtitulo": "Nos vemos en persona",
     "resumen": "Encuentros facilitados donde contamos nuestra historia y conocemos a otras personas con pérdida auditiva en distintas ciudades.",
-    "categorias": ["comunidad"],
-    "cta": { "label": "Ver calendario", "href": "/calendario?tag=presencial" },
+    "categorias": [
+      "comunidad"
+    ],
+    "cta": {
+      "label": "Ver calendario",
+      "href": "/calendario?tag=presencial"
+    },
     "destacado": true,
-    "orden": 1
+    "orden": 2
   },
   {
     "slug": "encuentros-virtuales",
     "titulo": "Encuentros virtuales",
     "subtitulo": "Conectate desde donde estés",
     "resumen": "Veni a compartir experiencias de la hipoacusia, un mundo que muchos vivimos pero que pocos entienden. No es obligatorio hablar, habla quien quiere.",
-    "categorias": ["comunidad"],
-    "cta": { "label": "Ver calendario", "href": "/calendario?tag=virtual" },
+    "categorias": [
+      "comunidad"
+    ],
+    "cta": {
+      "label": "Ver calendario",
+      "href": "/calendario?tag=virtual"
+    },
     "destacado": true,
-    "orden": 2
+    "orden": 3
   },
   {
     "slug": "red-padres-madres",
     "titulo": "Red de familias",
     "subtitulo": "Familias que te entienden",
     "resumen": "Que tu hijo nazca sordo o pierda la audición no es un camino fácil. Por eso te conectamos con familias que viven y vivieron algo similar.",
-    "categorias": ["comunidad"],
-    "cta": { "label": "Encuentros virtuales de familias", "href": "/calendario?tag=familias" },
+    "categorias": [
+      "comunidad"
+    ],
+    "cta": {
+      "label": "Encuentros virtuales de familias",
+      "href": "/calendario?tag=familias"
+    },
     "destacado": true,
-    "orden": 3
+    "orden": 4
   },
   {
     "slug": "podcast",
     "titulo": "Podcast",
     "subtitulo": "Sordo pero no mudo",
     "resumen": "Conocé historias de personas con hipoacusia y familias, también entrevistas a profesionales de todo tipo. Recomendamos leer el listado de episodios y ver cuál te interesa.",
-    "categorias": ["herramientas"],
-    "cta": { "label": "Ver episodios", "href": "/podcast" },
+    "categorias": [
+      "herramientas"
+    ],
+    "cta": {
+      "label": "Ver episodios",
+      "href": "/podcast"
+    },
     "destacado": true,
-    "orden": 4
+    "orden": 5
   },
   {
     "slug": "cami",
     "titulo": "CAMI",
     "subtitulo": "Asistente virtual",
     "resumen": "Un asistente virtual que te permite acceder a los recursos que necesites en el momento indicado, resolver tus dudas, acercarte a los proyectos y tener más información.",
-    "categorias": ["herramientas"],
-    "cta": { "label": "Probar en Instagram", "href": "https://www.instagram.com/casacusia.ong/" },
+    "categorias": [
+      "herramientas"
+    ],
+    "cta": {
+      "label": "Probar en Instagram",
+      "href": "https://www.instagram.com/casacusia.ong/"
+    },
     "destacado": true,
-    "orden": 5
+    "orden": 6
   },
   {
     "slug": "comunidad-whatsapp",
     "titulo": "Comunidad de WhatsApp",
     "subtitulo": "Más de 36 grupos",
     "resumen": "Más de 36 grupos para elegir según tu etapa, ciudad o situación. El espacio donde la comunidad se encuentra día a día.",
-    "categorias": ["comunidad"],
-    "cta": { "label": "Sumarme a la comunidad", "href": "https://chat.whatsapp.com/IUlYFEaFWiBHaFmzwvqL4D" },
+    "categorias": [
+      "comunidad"
+    ],
+    "cta": {
+      "label": "Sumarme a la comunidad",
+      "href": "https://chat.whatsapp.com/IUlYFEaFWiBHaFmzwvqL4D"
+    },
     "destacado": true,
-    "orden": 6
+    "orden": 7
   },
   {
     "slug": "recursera",
     "titulo": "Recursera",
     "subtitulo": "Banco de recursos por etapa",
     "resumen": "Recursos categorizados por etapas de la pérdida auditiva: diagnóstico, tratamiento, adaptación y más.",
-    "categorias": ["herramientas"],
-    "cta": { "label": "Próximamente", "href": "/programas" },
+    "categorias": [
+      "herramientas"
+    ],
+    "cta": {
+      "label": "Próximamente",
+      "href": "/programas"
+    },
     "destacado": true,
-    "orden": 7
+    "orden": 8
   }
 ]

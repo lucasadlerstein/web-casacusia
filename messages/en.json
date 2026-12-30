@@ -842,6 +842,12 @@
         "subtitulo": "Empathy, accessibility, diversity",
         "resumen": "Talks and workshops for organizations, universities and schools.",
         "cta": "Request a talk"
+      },
+      "experiencia-inmersiva": {
+        "titulo": "Immersive Experience",
+        "subtitulo": "What does hearing loss sound like?",
+        "resumen": "A sound experience in the dark that lets you feel hearing loss in your own body. We bring it to venues, companies and cultural spaces.",
+        "cta": "Discover the experience"
       }
     },
     "nuevo": "New"

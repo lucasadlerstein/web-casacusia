@@ -840,6 +840,12 @@
         "subtitulo": "Empatía, accesibilidad, diversidad",
         "resumen": "Charlas y workshops para organizaciones, universidades y escuelas.",
         "cta": "Pedir una charla"
+      },
+      "experiencia-inmersiva": {
+        "titulo": "Experiencia Inmersiva",
+        "subtitulo": "¿Cómo oye quien no oye?",
+        "resumen": "Una experiencia sonora a oscuras que hace vivir en el cuerpo lo que es perder la audición. La llevamos a salas, empresas y espacios culturales.",
+        "cta": "Conocer la experiencia"
       }
     },
     "nuevo": "Nuevo"
