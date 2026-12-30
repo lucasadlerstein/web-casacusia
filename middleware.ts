@@ -2,35 +2,6 @@ import { NextRequest, NextResponse } from "next/server";
 import createMiddleware from "next-intl/middleware";
 import { routing } from "./lib/i18n/navigation";
 
-/**
- * Países donde el idioma local es español (oficial o de facto).
- * Visitantes desde estos países ven español por defecto.
- * Visitantes desde cualquier otro país son redirigidos a /en.
- */
-const HISPANIC_COUNTRIES: ReadonlySet<string> = new Set([
-  "AR", // Argentina
-  "BO", // Bolivia
-  "CL", // Chile
-  "CO", // Colombia
-  "CR", // Costa Rica
-  "CU", // Cuba
-  "DO", // República Dominicana
-  "EC", // Ecuador
-  "ES", // España
-  "GQ", // Guinea Ecuatorial
-  "GT", // Guatemala
-  "HN", // Honduras
-  "MX", // México
-  "NI", // Nicaragua
-  "PA", // Panamá
-  "PE", // Perú
-  "PR", // Puerto Rico
-  "PY", // Paraguay
-  "SV", // El Salvador
-  "UY", // Uruguay
-  "VE"  // Venezuela
-]);
-
 const intlMiddleware = createMiddleware(routing);
 
 /**
@@ -89,18 +60,16 @@ export default function middleware(req: NextRequest) {
   const hasLocalePrefix = /^\/(es|en)(\/|$)/.test(path);
   const userChoseLocale = req.cookies.has("NEXT_LOCALE");
 
-  // Solo redirigimos cuando:
-  //   - No hay prefijo de locale en la URL (ej. el visitante llegó a "/" o "/programas")
-  //   - El usuario no eligió manualmente un idioma (sin cookie NEXT_LOCALE)
-  //   - Vercel detectó el país y NO es hispanohablante
-  if (!hasLocalePrefix && !userChoseLocale) {
-    const country = req.headers.get("x-vercel-ip-country");
-    if (country && !HISPANIC_COUNTRIES.has(country)) {
-      const url = req.nextUrl.clone();
-      url.pathname = `/en${path === "/" ? "" : path}`;
-      return NextResponse.redirect(url);
-    }
-  }
+  // Antes mandábamos a /en a quien entrara desde un país no hispanohablante,
+  // según x-vercel-ip-country. Eso hacía dos cosas no buscadas:
+  //   1. Googlebot rastrea casi siempre desde IPs de Estados Unidos, así que
+  //      recibía un 307 a /en y terminaba indexando el sitio en inglés. Por eso
+  //      "casacusia" aparecía en inglés en Google.
+  //   2. Una persona hispanohablante de viaje, o detrás de una VPN, caía en
+  //      inglés sin haberlo pedido.
+  // Ahora el idioma por defecto es el español para todo el mundo. El inglés se
+  // elige: entrando a /en o con el botón de idioma, y esa elección queda
+  // guardada en la cookie NEXT_LOCALE. /en sigue accesible e indexable.
 
   // Forzar español por default: next-intl puede redirigir a /en si el
   // navegador tiene Accept-Language: en. Sobreescribimos el header para

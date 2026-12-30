@@ -23,6 +23,10 @@ export function LangSwitcher({ className }: { className?: string }) {
         lang={otherLocale}
         aria-label={localeLabels[otherLocale]}
         onClick={() => {
+          // Dejamos asentada la elección antes de navegar. Hace falta para el
+          // español: su URL no lleva prefijo, así que sin esto la cookie
+          // anterior ("en") devolvía a /en y no se podía volver al castellano.
+          document.cookie = `NEXT_LOCALE=${otherLocale};path=/;max-age=31536000;samesite=lax`;
           startTransition(() => {
             router.replace(pathname, { locale: otherLocale });
           });

@@ -840,6 +840,12 @@
         "subtitulo": "Empatía, accesibilidad, diversidad",
         "resumen": "Charlas y workshops para organizaciones, universidades y escuelas.",
         "cta": "Pedir una charla"
+      },
+      "experiencia-inmersiva": {
+        "titulo": "Experiencia Inmersiva",
+        "subtitulo": "¿Cómo oye quien no oye?",
+        "resumen": "Una experiencia sonora a oscuras que hace vivir en el cuerpo lo que es perder la audición. La llevamos a salas, empresas y espacios culturales.",
+        "cta": "Conocer la experiencia"
       }
     },
     "nuevo": "Nuevo"
@@ -965,5 +971,10 @@
       "Vení a conferencias, talleres y encuentros para vivir mejor",
       "Vení a conocer a todas las empresas de audífonos e implantes juntas, en un mismo lugar"
     ]
+  },
+  "experienciaBanner": {
+    "pregunta": "¿Te imaginás oír como oye quien no oye bien?",
+    "accion": "Llevá la Experiencia Inmersiva de Casacusia a tu espacio o anotate para ir",
+    "cerrar": "Cerrar este aviso"
   }
 }
