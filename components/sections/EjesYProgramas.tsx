@@ -14,7 +14,9 @@ const programAssets: Record<string, { photo: string; icon: React.ReactNode; colo
     color: "from-alapar-cereza/80 to-alapar-cereza-deep/90"
   },
   "experiencia-inmersiva": {
-    photo: "/experiencia/lucas-facilita.jpg",
+    // El arte propio de la experiencia (el mismo del teaser de la landing),
+    // no una foto de una persona: acá no se presenta a quien la facilita.
+    photo: "/experiencia-inmersiva/media/teaser-poster.jpg",
     icon: <Headphones size={24} aria-hidden />,
     color: "from-violeta/80 to-violeta-dark/90"
   },

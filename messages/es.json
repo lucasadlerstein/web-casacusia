@@ -973,7 +973,8 @@
     ]
   },
   "experienciaBanner": {
-    "texto": "¿Cómo oye quien no oye? Conocé la Experiencia Inmersiva de Casacusia",
+    "pregunta": "¿Te imaginás oír como oye quien no oye bien?",
+    "accion": "Llevá la Experiencia Inmersiva de Casacusia a tu espacio o anotate para ir",
     "cerrar": "Cerrar este aviso"
   }
 }

@@ -975,7 +975,8 @@
     ]
   },
   "experienciaBanner": {
-    "texto": "What does hearing loss sound like? Discover Casacusia's Immersive Experience",
+    "pregunta": "Can you imagine hearing the way someone with hearing loss hears?",
+    "accion": "Bring Casacusia's Immersive Experience to your space, or sign up to attend",
     "cerrar": "Close this notice"
   }
 }
