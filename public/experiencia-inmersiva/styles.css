@@ -973,3 +973,35 @@ body[data-fondo="rosa"]     { background: var(--rosa);     color: var(--noche); 
 .ver-v1-paso__titulo em { font-style: normal; color: var(--amarillo-2); }
 .ver-v1-paso__texto { margin-top: 14px; opacity: .8; max-width: 46ch; }
 .ver-v1-paso__btn { margin-top: 28px; font-size: 16px; padding: 14px 24px; }
+
+/* =========================================================
+   CONTEXTO DE CASACUSIA (pedido de Valen)
+   Tres agregados chicos: la línea del hero, el bloque "Qué es
+   Casacusia" en Quiénes somos y el enlace del pie. Sin rediseñar nada.
+   ========================================================= */
+.hero__quienes { max-width: 46ch; margin-top: 18px; font-size: 16px; line-height: 1.5; opacity: .78; }
+
+/* Va sobre .fondo-crema, así que la tinta es petróleo, no crema. */
+.que-es {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  gap: clamp(20px, 3vw, 40px); align-items: center;
+  margin-bottom: clamp(40px, 5vw, 64px);
+  padding: clamp(24px, 3.4vw, 36px);
+  border: 1px solid rgba(20, 54, 66, .2);
+  border-radius: var(--esquina);
+  /* Fondo sólido: la estela de color (estela.js) pasa por detrás y, sin esto,
+     el texto queda sobre magenta y pierde contraste, sobre todo en celular. */
+  position: relative;
+  background: var(--crema);
+}
+@media (max-width: 760px) { .que-es { grid-template-columns: 1fr; align-items: start; } }
+.que-es__titulo { font-size: clamp(22px, 2.4vw, 28px); }
+.que-es__texto p { margin-top: 14px; max-width: 62ch; opacity: .82; }
+.que-es__texto em { font-style: italic; }
+/* El .btn de styles.css tiene borde crema: sobre crema no se vería. */
+.que-es__btn { border-color: rgba(20, 54, 66, .35); white-space: normal; }
+.que-es__btn:hover { border-color: currentColor; }
+@media (max-width: 760px) { .que-es__btn { min-height: 44px; } }
+
+/* El pie ahora enlaza al sitio: que se note que es un enlace. */
+.pie a { text-decoration: underline; text-underline-offset: 3px; }
