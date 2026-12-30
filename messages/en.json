@@ -848,6 +848,30 @@
         "subtitulo": "What does hearing loss sound like?",
         "resumen": "A sound experience in the dark that lets you feel hearing loss in your own body. We bring it to venues, companies and cultural spaces.",
         "cta": "Discover the experience"
+      },
+      "alapar": {
+        "titulo": "A la Par",
+        "subtitulo": "Peer-to-peer support",
+        "resumen": "People who have lived with hearing loss for years walk alongside those just starting out. A free one-to-one support programme for people with hearing loss and their families. We are training the first Pares.",
+        "cta": "Discover A la Par"
+      },
+      "cami": {
+        "titulo": "CAMI",
+        "subtitulo": "Casacusia's virtual assistant",
+        "resumen": "A virtual assistant that gets you the resources you need when you need them, answers your questions and points you to our projects.",
+        "cta": "Try it on Instagram"
+      },
+      "comunidad-whatsapp": {
+        "titulo": "WhatsApp community",
+        "subtitulo": "Where the community meets",
+        "resumen": "More than 36 groups to choose from by stage, city or situation. The space where the community meets day to day.",
+        "cta": "Join the community"
+      },
+      "recursera": {
+        "titulo": "Recursera",
+        "subtitulo": "Resources by stage",
+        "resumen": "Resources sorted by stage of hearing loss: diagnosis, treatment, adapting and more.",
+        "cta": "Coming soon"
       }
     },
     "nuevo": "New"

@@ -92,7 +92,18 @@ export default async function ProgramasPage({ params }: { params: Promise<{ loca
           const testimonios = proyecto ? getTestimonios({ proyecto, destacados: true }).slice(0, 2) : [];
           const isExternal = p.cta.href.startsWith("http");
           const isInverted = i % 2 === 1;
+          // Ojo: se mide sobre el texto del JSON, que siempre está en español.
+          // Si se midiera sobre el traducido, en inglés no detectaría nada.
           const proximamente = p.cta.label.toLowerCase().includes("próximamente");
+
+          // Los textos salen de messages/*.json cuando existen; si no, del JSON,
+          // que está en español. Mismo criterio que el bloque de la home.
+          const campo = (clave: string, porDefecto: string) =>
+            t.has(`items.${p.slug}.${clave}`) ? t(`items.${p.slug}.${clave}`) : porDefecto;
+          const titulo = campo("titulo", p.titulo);
+          const subtitulo = campo("subtitulo", p.subtitulo);
+          const resumen = campo("resumen", p.resumen);
+          const ctaLabel = campo("cta", p.cta.label);
 
           return (
             <article
@@ -106,7 +117,7 @@ export default async function ProgramasPage({ params }: { params: Promise<{ loca
                 {assets.youtubeId ? (
                   <iframe
                     src={`https://www.youtube.com/embed/${assets.youtubeId}`}
-                    title={p.titulo}
+                    title={titulo}
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                     allowFullScreen
                     className="absolute inset-0 w-full h-full"
@@ -114,7 +125,7 @@ export default async function ProgramasPage({ params }: { params: Promise<{ loca
                 ) : (
                   <Image
                     src={assets.foto!}
-                    alt={p.titulo}
+                    alt={titulo}
                     fill
                     sizes="(max-width: 768px) 100vw, 50vw"
                     className="object-cover"
@@ -135,12 +146,12 @@ export default async function ProgramasPage({ params }: { params: Promise<{ loca
               {/* Contenido */}
               <div className="p-8 md:p-10 flex flex-col">
                 <p className={`font-display text-xs font-bold uppercase tracking-[0.2em] ${tonoAccent[assets.tono]}`}>
-                  {p.subtitulo}
+                  {subtitulo}
                 </p>
                 <h2 className={`mt-2 font-display text-2xl md:text-3xl font-extrabold leading-tight ${tonoAccent[assets.tono]}`}>
-                  {p.titulo}
+                  {titulo}
                 </h2>
-                <p className="mt-4 text-ink-soft leading-relaxed">{p.resumen}</p>
+                <p className="mt-4 text-ink-soft leading-relaxed">{resumen}</p>
 
                 {testimonios.length > 0 && (
                   <ul className="mt-6 space-y-4">
@@ -169,7 +180,7 @@ export default async function ProgramasPage({ params }: { params: Promise<{ loca
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 rounded-full bg-ink text-white px-5 py-2.5 text-sm font-bold hover:bg-ink-soft transition-colors"
                     >
-                      {p.cta.label}
+                      {ctaLabel}
                       <ArrowRight size={14} aria-hidden />
                     </a>
                   ) : (
@@ -177,7 +188,7 @@ export default async function ProgramasPage({ params }: { params: Promise<{ loca
                       href={p.cta.href}
                       className="inline-flex items-center gap-1.5 rounded-full bg-ink text-white px-5 py-2.5 text-sm font-bold hover:bg-ink-soft transition-colors"
                     >
-                      {p.cta.label}
+                      {ctaLabel}
                       <ArrowRight size={14} aria-hidden />
                     </Link>
                   )}

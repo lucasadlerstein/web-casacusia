@@ -60,11 +60,11 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 bg-surface-bg border-b border-surface-line shadow-sm">
-      <div className="container flex h-16 items-center gap-4 md:h-[4.5rem]">
+      <div className="container flex h-16 items-center gap-2 sm:gap-4 md:h-[4.5rem]">
 
         {/* Logo real (PNG) */}
         <Link href="/" aria-label="CASACUSIA — inicio" className="flex shrink-0 items-center">
-          <Logo variant="color" className="h-8 w-auto" />
+          <Logo variant="color" className="h-7 w-auto sm:h-8" />
         </Link>
 
         {/* Desktop nav */}
@@ -122,7 +122,8 @@ export function Header() {
 
         {/* Right actions */}
         <div className="ml-auto flex items-center gap-2 md:gap-3">
-          <CountryIndicator />
+          {/* En celular no entra en la barra; está en el menú, más abajo. */}
+          <span className="hidden sm:inline-flex"><CountryIndicator /></span>
           <LangSwitcher className="hidden sm:inline-flex" />
 
           {/* Tienda solidaria — CTA violeta, reemplaza al link de contacto */}
@@ -141,7 +142,7 @@ export function Header() {
           <Link
             href="/sumate/donar"
             className={cn(
-              "inline-flex h-9 items-center justify-center gap-2 rounded-full px-5 text-sm font-bold",
+              "inline-flex h-9 items-center justify-center gap-2 rounded-full px-3.5 sm:px-5 text-sm font-bold",
               "bg-verde-dark text-white hover:bg-[#0a6b42] transition-colors",
               "focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-verde/30"
             )}
