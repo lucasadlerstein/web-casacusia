@@ -973,5 +973,9 @@
       "Come to talks, workshops and meetups to live better",
       "Meet every hearing aid and cochlear implant company together, all in one place"
     ]
+  },
+  "experienciaBanner": {
+    "texto": "What does hearing loss sound like? Discover Casacusia's Immersive Experience",
+    "cerrar": "Close this notice"
   }
 }
