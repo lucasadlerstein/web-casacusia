@@ -846,6 +846,30 @@
         "subtitulo": "¿Cómo oye quien no oye?",
         "resumen": "Una experiencia sonora a oscuras que hace vivir en el cuerpo lo que es perder la audición. La llevamos a salas, empresas y espacios culturales.",
         "cta": "Conocer la experiencia"
+      },
+      "alapar": {
+        "titulo": "A la Par",
+        "subtitulo": "Acompañamiento entre pares",
+        "resumen": "Quien transita la hipoacusia hace mucho, acompaña a quien recién empieza. Un programa gratuito de acompañamiento 1 a 1 entre personas con hipoacusia y sus familias. Estamos formando a los primeros Pares.",
+        "cta": "Conocer A la Par"
+      },
+      "cami": {
+        "titulo": "CAMI",
+        "subtitulo": "El asistente virtual de Casacusia",
+        "resumen": "Un asistente virtual que te permite acceder a los recursos que necesites en el momento indicado, resolver tus dudas, acercarte a los proyectos y tener más información.",
+        "cta": "Probar en Instagram"
+      },
+      "comunidad-whatsapp": {
+        "titulo": "Comunidad de WhatsApp",
+        "subtitulo": "Donde la comunidad se encuentra",
+        "resumen": "Más de 36 grupos para elegir según tu etapa, ciudad o situación. El espacio donde la comunidad se encuentra día a día.",
+        "cta": "Sumarme a la comunidad"
+      },
+      "recursera": {
+        "titulo": "Recursera",
+        "subtitulo": "Recursos por etapa",
+        "resumen": "Recursos categorizados por etapas de la pérdida auditiva: diagnóstico, tratamiento, adaptación y más.",
+        "cta": "Próximamente"
       }
     },
     "nuevo": "Nuevo"
