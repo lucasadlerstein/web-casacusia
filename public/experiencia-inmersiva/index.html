@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fuzzy+Bubbles:wght@400;700&family=Inter:wght@400;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/experiencia-inmersiva/styles.css?v=2">
+  <link rel="stylesheet" href="/experiencia-inmersiva/styles.css?v=3">
 </head>
 <body>
 
@@ -65,6 +65,9 @@
     <p class="kicker">Experiencia inmersiva · 17 minutos · Sala a oscuras</p>
     <h1 class="hero__titulo">¿Cómo oye quien no oye?</h1>
     <p class="hero__bajada">Una experiencia inmersiva de Casacusia sobre la sordera e hipoacusia.</p>
+    <!-- Contexto de quién es Casacusia, que Valen pidió sumar. Va en cuerpo chico
+         para no competir con el título: la bajada está limitada a 26ch. -->
+    <p class="hero__quienes">Casacusia es la fundación que acompaña a personas con pérdida auditiva y a sus familias, para que nadie transite la hipoacusia en soledad.</p>
     <div class="hero__acciones">
       <a class="btn btn--lleno" href="#recorrido">Empezar el recorrido ↓</a>
       <button class="btn" data-abrir-dialogo>Llevarla a mi espacio</button>
@@ -246,7 +249,7 @@
   <div class="contenedor">
     <div class="cabecera">
       <h2 class="titulo-seccion">Lo que pasó cuando <span class="resaltado">se prendieron las luces</span></h2>
-      <p class="bajada">La presentamos por primera vez en la Expo Hipoacusia. Esto escribieron después quienes la vivieron, oigan o no.</p>
+      <p class="bajada">La presentamos por primera vez en la Expo Hipoacusia, el encuentro abierto sobre pérdida auditiva que organizó Casacusia en octubre de 2026 en la Universidad Torcuato Di Tella. Esto escribieron después quienes la vivieron, oigan o no.</p>
     </div>
     <div class="voces__barra">
       <button class="btn-luz" data-luz="#voces">
@@ -535,6 +538,18 @@
       <p class="kicker">Quiénes somos</p>
       <h2 class="titulo-seccion" style="margin-top:14px">Detrás de <span class="resaltado">la experiencia</span></h2>
     </div>
+
+    <!-- Qué es la fundación. El texto sale de cómo se describe la web
+         (messages/es.json: home.description y home.hero.topline), no es nuevo. -->
+    <div class="que-es">
+      <div class="que-es__texto">
+        <h3 class="que-es__titulo">Qué es Casacusia</h3>
+        <p>Somos la fundación que conecta a personas con pérdida auditiva y a sus familias para compartir experiencias, aprender y transformar cómo vivimos la hipoacusia.</p>
+        <p>Lo hacemos con encuentros en distintas ciudades, una red de familias, el podcast <em>Sordo pero no mudo</em> y A la Par, nuestro programa de acompañamiento entre pares. Toda función privada de esta experiencia es a beneficio de Casacusia.</p>
+      </div>
+      <a class="btn que-es__btn" href="/">Conocer más sobre Casacusia →</a>
+    </div>
+
     <div class="equipo__grilla">
       <article class="persona">
         <figure class="foto"><img src="/experiencia-inmersiva/media/lucas-facilita.jpg" alt="Lucas Adlerstein hablando con un micrófono en un escenario" width="329" height="379"></figure>
@@ -566,7 +581,7 @@
     <button class="btn btn--lleno" data-abrir-dialogo>Llevarla a mi espacio</button>
     <footer class="pie">
       <span>Una experiencia de Casacusia, creada por Valentino Fama y Beltrán Bunge.</span>
-      <span>Una iniciativa de <strong>Fundación Casacusia</strong></span>
+      <span>Una iniciativa de <a href="/"><strong>Fundación Casacusia</strong></a></span>
     </footer>
   </div>
 </section>
